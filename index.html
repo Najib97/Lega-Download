@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Lega — Bikin PC lega lagi</title>
+<meta name="description" content="Lega: widget pulau untuk Windows. Bersihkan RAM Chrome, tidurkan tab yang lama tidak dibuka, Mode Game, monitor sistem, pembersih disk, dan manajer startup. Gratis." />
+<meta property="og:title" content="Lega — Bikin PC lega lagi" />
+<meta property="og:description" content="Widget pulau ala Dynamic Island untuk Windows: RAM Chrome, tidurkan tab, Mode Game, dan kesehatan PC. Gratis untuk Windows 10/11." />
+<meta property="og:image" content="https://najib97.github.io/Lega-Download/images/dash-memory.png" />
+<meta name="theme-color" content="#04060b" />
+<link rel="icon" href="images/icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+/* =========================================================
+   Lega — landing 1.0 · Dark OLED + aksen hijau
+   ========================================================= */
+:root {
+  --ink: #04060b; --ink-2: #0b1120; --card: #111a2c; --card-2: #1b2336;
+  --line: rgba(148,163,184,.14); --line-2: rgba(148,163,184,.26);
+  --text: #f8fafc; --text-2: #cbd5e1; --muted: #94a3b8;
+  --green: #22c55e; --green-2: #4ade80; --green-ink: #052e16; --green-soft: rgba(34,197,94,.14);
+  --blue: #38bdf8; --violet: #a78bfa; --amber: #f59e0b; --red: #f87171;
+  --sans: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --max: 1160px;
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--ink); color: var(--text); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 10px; }
+.wrap { max-width: var(--max); margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 700 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--green); }
+.eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; border-radius: 2px; }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -.02em; }
+h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 800; margin: 14px 0 14px; }
+.lead { color: var(--text-2); font-size: clamp(16px, 1.6vw, 18px); max-width: 640px; }
+section { padding: clamp(72px, 9vw, 120px) 0; }
+
+/* ---------- nav ---------- */
+.nav { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); background: rgba(4,6,11,.72); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 22px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; }
+.brand img { width: 30px; height: 30px; border-radius: 8px; }
+.nav nav { display: flex; gap: 22px; margin-left: auto; color: var(--text-2); font-size: 14.5px; font-weight: 600; }
+.nav nav a { transition: color .2s; }
+.nav nav a:hover { color: var(--text); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 14px; font-weight: 700; font-size: 15.5px; transition: transform .2s var(--ease), background .2s, border-color .2s; }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn-primary { background: var(--green); color: var(--green-ink); box-shadow: 0 10px 30px -10px rgba(34,197,94,.6); }
+.btn-primary:hover { background: var(--green-2); transform: translateY(-1px); }
+.btn-ghost { border: 1px solid var(--line-2); color: var(--text); background: rgba(255,255,255,.03); }
+.btn-ghost:hover { border-color: rgba(148,163,184,.5); transform: translateY(-1px); }
+.nav .btn { min-height: 40px; padding: 0 16px; font-size: 14px; border-radius: 12px; }
+
+/* ---------- hero ---------- */
+.hero { padding-top: clamp(56px, 8vw, 96px); position: relative; }
+.hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 640px; background: radial-gradient(600px 300px at 70% 30%, rgba(34,197,94,.16), transparent 70%), radial-gradient(500px 260px at 20% 10%, rgba(56,189,248,.10), transparent 70%); pointer-events: none; z-index: -1; }
+.hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+.hero h1 { font-size: clamp(40px, 6.2vw, 74px); font-weight: 800; letter-spacing: -.035em; margin: 18px 0 18px; }
+.hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--green), var(--green-2) 55%, var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 18px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font-size: 13.5px; }
+.meta span { display: inline-flex; align-items: center; gap: 7px; }
+.meta svg { width: 15px; height: 15px; color: var(--green); }
+
+/* layar tiruan + pulau */
+.screen { position: relative; aspect-ratio: 16 / 11; border-radius: 22px; border: 1px solid var(--line-2); overflow: hidden;
+  background: linear-gradient(160deg, #10203f 0%, #0b1428 45%, #081022 100%); box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); }
+.screen::after { content: ""; position: absolute; inset: 0; background: radial-gradient(420px 220px at 75% 85%, rgba(167,139,250,.18), transparent 70%), radial-gradient(380px 200px at 15% 80%, rgba(56,189,248,.14), transparent 70%); }
+.win { position: absolute; left: 7%; right: 7%; bottom: 9%; height: 46%; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid var(--line); }
+.win i { display: block; height: 9px; margin: 14px 16px 0; border-radius: 6px; background: rgba(255,255,255,.07); }
+.win i:nth-child(2) { width: 62%; } .win i:nth-child(3) { width: 78%; } .win i:nth-child(4) { width: 44%; }
+.island { position: absolute; z-index: 2; top: 0; left: 50%; width: min(330px, 84%); transform: translateX(-50%); height: 286px;
+  background: #04060b; border: 1px solid rgba(148,163,184,.22); border-top: 0; color: var(--text); cursor: pointer;
+  clip-path: inset(0 calc(50% - 118px) calc(100% - 40px) calc(50% - 118px) round 0 0 20px 20px);
+  transition: clip-path .32s var(--ease); }
+.island.open { clip-path: inset(0 0 0 0 round 0 0 24px 24px); transition-duration: .42s; }
+.pill { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 236px; height: 40px; display: flex; align-items: center; gap: 9px; padding: 0 16px; font-size: 13px; font-weight: 700; white-space: nowrap; transition: opacity .2s; }
+.island.open .pill { opacity: 0; }
+.ring { width: 18px; height: 18px; border-radius: 50%; background: conic-gradient(var(--amber) 0 76%, #1a2233 76% 100%); -webkit-mask: radial-gradient(circle 6px, transparent 98%, #000); mask: radial-gradient(circle 6px, transparent 98%, #000); flex: none; }
+.pill .pct { color: var(--amber); }
+.pill .sep { width: 1px; height: 18px; background: rgba(148,163,184,.25); }
+.pill .gb { color: var(--blue); }
+.panel { position: absolute; inset: 0; padding: 18px; opacity: 0; transition: opacity .2s; }
+.island.open .panel { opacity: 1; transition: opacity .25s .15s; }
+.panel .row { display: flex; align-items: baseline; gap: 10px; }
+.panel .big { font-size: 30px; font-weight: 800; color: var(--amber); }
+.panel .sub { color: var(--muted); font-size: 12px; line-height: 1.3; }
+.bar { height: 6px; border-radius: 6px; background: #121a2a; margin: 10px 0 14px; overflow: hidden; }
+.bar b { display: block; height: 100%; width: 76%; background: var(--amber); border-radius: 6px; }
+.kinds { display: grid; gap: 6px; font-size: 12px; color: var(--text-2); }
+.kinds div { display: grid; grid-template-columns: 92px 1fr 52px; align-items: center; gap: 8px; }
+.kinds span { height: 6px; border-radius: 6px; background: #121a2a; overflow: hidden; }
+.kinds span b { display: block; height: 100%; border-radius: 6px; }
+.clean { margin-top: 14px; height: 46px; border-radius: 10px; background: var(--green); color: var(--green-ink); display: flex; flex-direction: column; justify-content: center; padding: 0 14px; font-weight: 800; font-size: 14px; line-height: 1.2; }
+.clean small { font-weight: 600; font-size: 11px; opacity: .8; }
+.chips3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; margin-top: 8px; }
+.chips3 span { height: 30px; border-radius: 8px; background: #27324a; display: grid; place-items: center; font-size: 11.5px; font-weight: 700; }
+.hint { position: absolute; z-index: 3; bottom: 12px; left: 50%; transform: translateX(-50%); font-size: 12px; color: var(--muted); background: rgba(4,6,11,.6); border: 1px solid var(--line); padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+
+/* ---------- masalah ---------- */
+.problem { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+.stat b { display: block; font-size: 34px; font-weight: 800; letter-spacing: -.02em; }
+.stat p { color: var(--text-2); font-size: 15px; margin-top: 6px; }
+
+/* ---------- fitur ---------- */
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px; }
+.f { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; transition: border-color .2s, transform .2s var(--ease); }
+.f:hover { border-color: var(--line-2); transform: translateY(-2px); }
+.f .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--green-soft); color: var(--green); margin-bottom: 16px; }
+.f .ico svg { width: 22px; height: 22px; }
+.f h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.f p { color: var(--text-2); font-size: 14.5px; }
+.f.wide { grid-column: span 2; }
+.f.full { grid-column: 1 / -1; }
+.keys { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+kbd { font: 600 12.5px/1 var(--sans); background: var(--card-2); border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 7px; padding: 6px 9px; color: var(--text); }
+
+/* ---------- galeri ---------- */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 34px 0 18px; }
+.tab { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--text-2); font-weight: 700; font-size: 14px; transition: all .2s; min-height: 40px; }
+.tab[aria-selected="true"] { background: var(--green-soft); border-color: rgba(34,197,94,.5); color: var(--green); }
+.shot { display: block; width: 100%; border-radius: 16px; border: 1px solid var(--line-2); overflow: hidden; background: var(--ink-2); cursor: zoom-in; }
+.shot img { width: 100%; height: auto; }
+.cap { color: var(--muted); font-size: 14px; margin-top: 12px; }
+.minis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+.minis .shot { aspect-ratio: 16/10; }
+.minis .shot img { height: 100%; object-fit: cover; object-position: top left; }
+dialog { border: 0; padding: 0; background: transparent; max-width: min(1200px, 94vw); margin: auto; }
+dialog::backdrop { background: rgba(2,4,8,.86); backdrop-filter: blur(4px); }
+dialog img { border-radius: 14px; max-height: 88vh; width: auto; }
+dialog form { position: absolute; top: -48px; right: 0; }
+dialog button { width: 40px; height: 40px; border-radius: 50%; background: var(--card-2); border: 1px solid var(--line-2); font-size: 20px; }
+
+/* ---------- langkah ---------- */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; counter-reset: s; }
+.step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+.step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--green); color: var(--green-ink); font-weight: 800; margin-bottom: 14px; }
+.step h3 { font-size: 17px; margin-bottom: 6px; }
+.step p { color: var(--text-2); font-size: 14.5px; }
+
+/* ---------- FAQ ---------- */
+.faq { margin-top: 34px; display: grid; gap: 10px; max-width: 860px; }
+.faq details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 20px; }
+.faq summary { list-style: none; cursor: pointer; padding: 18px 0; font-weight: 700; display: flex; justify-content: space-between; gap: 16px; min-height: 44px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--green); font-size: 22px; line-height: 1; transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq p { color: var(--text-2); padding: 0 0 18px; font-size: 15px; }
+
+/* ---------- final ---------- */
+.final { text-align: center; }
+.final .box { border-radius: 26px; border: 1px solid rgba(34,197,94,.3); padding: clamp(40px, 6vw, 72px) 24px; background: radial-gradient(500px 220px at 50% 0%, rgba(34,197,94,.18), transparent 70%), var(--card); }
+.final .cta { justify-content: center; }
+footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
+footer a:hover { color: var(--text); }
+
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .features, .problem, .steps { grid-template-columns: 1fr 1fr; }
+  .f.wide { grid-column: span 2; }
+.f.full { grid-column: 1 / -1; }
+  .nav nav { display: none; }
+  .nav .btn { margin-left: auto; }
+}
+@media (max-width: 600px) {
+  .features, .problem, .steps, .minis { grid-template-columns: 1fr; }
+  .f.wide { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Lega, ke atas"><img src="images/icon.png" alt="" /> Lega</a>
+    <nav aria-label="Navigasi">
+      <a href="#fitur">Fitur</a>
+      <a href="#tampilan">Tampilan</a>
+      <a href="#cara">Cara pasang</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary" href="https://github.com/Najib97/Lega-Download/releases/latest/download/Lega-Setup.exe">Download</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Gratis untuk Windows 10 &amp; 11</span>
+      <h1 id="h1">Bikin PC <em>lega</em> lagi.</h1>
+      <p class="lead">Widget pulau ala Dynamic Island yang menempel di tepi layar. Sekali sorot: bersihkan RAM Chrome, tidurkan tab yang lama tidak dibuka, nyalakan Mode Game, dan lihat apa yang bikin PC lemot.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/Najib97/Lega-Download/releases/latest/download/Lega-Setup.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
+          Download Installer
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/Najib97/Lega-Download/releases/latest/download/Lega-Portable.exe">Versi Portable</a>
+      </div>
+      <div class="meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>±4 MB</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Tanpa hak Admin</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Tanpa iklan</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Update otomatis</span>
+      </div>
+    </div>
+
+    <div class="screen" role="img" aria-label="Demo: kapsul Lega di tepi atas layar membesar menjadi panel">
+      <button class="island" id="island" type="button" aria-expanded="false" aria-label="Buka atau tutup panel demo Lega">
+        <span class="pill"><span class="ring"></span><span class="pct">76%</span><span style="color:var(--muted);font-weight:600">RAM</span><span class="sep"></span><span class="gb">Chrome 3,2 GB</span></span>
+        <span class="panel" aria-hidden="true">
+          <span class="row"><span class="big">76%</span><span class="sub">RAM terpakai<br>24,1 GB / 31,7 GB</span></span>
+          <span class="bar"><b></b></span>
+          <span class="kinds">
+            <div>Tab / halaman<span><b style="width:100%;background:var(--blue)"></b></span>2,1 GB</div>
+            <div>Ekstensi<span><b style="width:26%;background:var(--violet)"></b></span>552 MB</div>
+            <div>Browser utama<span><b style="width:17%;background:var(--green)"></b></span>357 MB</div>
+          </span>
+          <span class="clean">Bersihkan Chrome<small>Trim 26 proses · tab tetap terbuka</small></span>
+          <span class="chips3"><span>Mode Game</span><span>Tidurkan tab</span><span>⏱ 25′</span></span>
+        </span>
+      </button>
+      <div class="win" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <span class="hint" aria-hidden="true">Arahkan kursor ke pulau</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MASALAH ================= -->
+<section aria-labelledby="h-why" style="padding-top:20px">
+  <div class="wrap">
+    <span class="eyebrow">Kenapa Lega</span>
+    <h2 id="h-why">Chrome itu rakus RAM. Lega yang jaga.</h2>
+    <p class="lead">Setiap tab, ekstensi, dan GPU Chrome berjalan sebagai proses sendiri. Lega menunjukkan siapa yang paling boros, lalu melepas memorinya tanpa menutup apa pun.</p>
+    <div class="problem">
+      <div class="stat"><b style="color:var(--blue)">1 tab = 1 proses</b><p>Lega memecah RAM Chrome per jenis: tab, ekstensi, GPU, jaringan.</p></div>
+      <div class="stat"><b style="color:var(--green)">Tab tetap terbuka</b><p>Memori yang jarang dipakai dilepas; tab yang lama tidak dibuka bisa ditidurkan.</p></div>
+      <div class="stat"><b style="color:var(--violet)">±90 MB</b><p>Lega sendiri ringan, di bawah 1% CPU saat diam, dan sembunyi saat game layar penuh.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FITUR ================= -->
+<section id="fitur" aria-labelledby="h-feat">
+  <div class="wrap">
+    <span class="eyebrow">Fitur</span>
+    <h2 id="h-feat">Semua yang bikin PC terasa lega</h2>
+    <p class="lead">Semua fitur gratis. Bahasa Indonesia &amp; English, tema gelap &amp; terang.</p>
+    <div class="features">
+      <article class="f wide">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="6" rx="3"/><path d="M4 14h16M4 19h10"/></svg></div>
+        <h3>Widget pulau di tepi mana saja</h3>
+        <p>Kapsul kecil di tepi atas, bawah, kiri, atau kanan layar. Sorot atau klik untuk membuka panel dengan animasi mulus. Sematkan, seret ke tepi lain, atur jarak dari tepi (0–48 px) dan ukurannya (230–480 px). Area di sekitarnya tetap bisa diklik.</p>
+      </article>
+      <article class="f">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <h3>Bersihkan RAM Chrome</h3>
+        <p>Satu klik untuk semua proses Chrome, atau otomatis saat RAM melewati batas. Bisa juga semua aplikasi dan cache standby Windows.</p>
+      </article>
+      <article class="f">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
+        <h3>Tidurkan tab</h3>
+        <p>Dengan ekstensi Lega Tabs: lihat tab yang lama tidak dibuka, tidurkan satu per satu, sekaligus, atau otomatis. RAM-nya benar-benar dilepas.</p>
+      </article>
+      <article class="f">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M16 11h.01M18 13.5h.01"/></svg></div>
+        <h3>Mode Game</h3>
+        <p>Jeda aplikasi latar, bersihkan RAM, power plan High Performance. Otomatis saat game layar penuh, pulih saat game ditutup.</p>
+      </article>
+      <article class="f">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+        <h3>Monitor sistem</h3>
+        <p>CPU, GPU, disk, jaringan, suhu, baterai, dan indikator saat mikrofon atau kamera sedang dipakai.</p>
+      </article>
+      <article class="f">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v3l2 2"/></svg></div>
+        <h3>Kenapa PC lemot?</h3>
+        <p>Menandai proses yang membebani CPU, aplikasi yang RAM-nya naik terus (kebocoran memori), dan memberi peringatan sebelum RAM penuh.</p>
+      </article>
+      <article class="f">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="1.5"/><path d="M7 7v10M11 7v10M15 7v10M5 17v3M19 17v3"/></svg></div>
+        <h3>Saran upgrade RAM</h3>
+        <p>Riwayat 7 hari dan isi slot RAM (tipe, kecepatan, slot kosong). Lega memberi tahu apakah RAM memang perlu ditambah.</p>
+      </article>
+      <article class="f">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></div>
+        <h3>Pembersih disk &amp; startup</h3>
+        <p>File Temp lama, cache browser, laporan crash, Recycle Bin. Matikan aplikasi startup seperti di Task Manager, tanpa menghapus apa pun.</p>
+      </article>
+      <article class="f full">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></div>
+        <h3>Shortcut, tray, timer, media</h3>
+        <p>Berjalan di tray tanpa memenuhi taskbar. Timer fokus dengan hitung mundur di kapsul, tombol putar/jeda/lagu berikutnya, dan notifikasi Windows.</p>
+        <div class="keys"><kbd>Ctrl+Alt+M</kbd> bersihkan <kbd>Ctrl+Alt+N</kbd> panel <kbd>Ctrl+Alt+G</kbd> Mode Game <kbd>Ctrl+Alt+H</kbd> sembunyikan</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TAMPILAN ================= -->
+<section id="tampilan" aria-labelledby="h-shots">
+  <div class="wrap">
+    <span class="eyebrow">Tampilan</span>
+    <h2 id="h-shots">Satu pulau, delapan halaman</h2>
+    <div class="tabs" role="tablist" aria-label="Pilih tampilan">
+      <button class="tab" role="tab" aria-selected="true" data-src="images/dash-memory.png" data-cap="Memori · RAM Chrome dipecah per jenis proses">Memori</button>
+      <button class="tab" role="tab" aria-selected="false" data-src="images/dash-system.png" data-cap="Sistem · CPU, GPU, disk, jaringan, slot RAM & saran upgrade">Sistem</button>
+      <button class="tab" role="tab" aria-selected="false" data-src="images/dash-tabs.png" data-cap="Tab Chrome · tidurkan tab yang lama tidak dibuka">Tab Chrome</button>
+      <button class="tab" role="tab" aria-selected="false" data-src="images/dash-game.png" data-cap="Mode Game · pilih aplikasi latar yang dijeda">Mode Game</button>
+      <button class="tab" role="tab" aria-selected="false" data-src="images/dash-light-en.png" data-cap="Tema terang · English">Tema terang</button>
+    </div>
+    <button class="shot" id="main-shot" type="button" aria-label="Perbesar gambar"><img id="main-img" src="images/dash-memory.png" alt="Dasbor Lega" loading="lazy" width="1104" height="783" /></button>
+    <p class="cap" id="main-cap">Memori · RAM Chrome dipecah per jenis proses</p>
+    <div class="minis">
+      <button class="shot" type="button" data-full="images/panel.png" aria-label="Perbesar: panel widget"><img src="images/panel.png" alt="Panel widget Lega" loading="lazy" /></button>
+      <button class="shot" type="button" data-full="images/dash-disk.png" aria-label="Perbesar: pembersih disk"><img src="images/dash-disk.png" alt="Pembersih disk" loading="lazy" /></button>
+      <button class="shot" type="button" data-full="images/dash-settings.png" aria-label="Perbesar: pengaturan"><img src="images/dash-settings.png" alt="Pengaturan Lega" loading="lazy" /></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CARA PASANG ================= -->
+<section id="cara" aria-labelledby="h-how">
+  <div class="wrap">
+    <span class="eyebrow">Cara pasang</span>
+    <h2 id="h-how">Tiga langkah, tanpa hak Admin</h2>
+    <div class="steps">
+      <div class="step"><h3>Unduh Lega-Setup.exe</h3><p>Ukurannya sekitar 4 MB. Mau tanpa instalasi? Pakai Lega-Portable.exe.</p></div>
+      <div class="step"><h3>Next, Install, Finish</h3><p>Kalau muncul "Windows protected your PC", klik <b>More info → Run anyway</b>. Aplikasi belum ditandatangani sertifikat berbayar.</p></div>
+      <div class="step"><h3>Sorot pulau di tepi atas</h3><p>Lega langsung berjalan. Ikonnya ada di tray dekat jam; pasang ekstensi Lega Tabs dari halaman Tab Chrome.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" aria-labelledby="h-faq">
+  <div class="wrap">
+    <span class="eyebrow">FAQ</span>
+    <h2 id="h-faq">Pertanyaan yang sering muncul</h2>
+    <div class="faq">
+      <details><summary>Apakah tab Chrome saya ditutup?</summary><p>Tidak. Lega hanya melepas memori yang jarang dipakai dari RAM. Tab yang dibuka lagi akan memuat ulang sebagian memorinya (sesaat lebih lambat). Fitur "tidurkan tab" juga tidak menutup tab; tab tetap di bilah tab dan dimuat ulang saat diklik.</p></details>
+      <details><summary>Kenapa RAM naik lagi setelah dibersihkan?</summary><p>Itu normal: membersihkan RAM bersifat sementara karena aplikasi memuat ulang yang dibutuhkan. Penghematan paling besar dan permanen datang dari menidurkan tab yang tidak dipakai (ekstensi Lega Tabs) atau mengaktifkan Memory Saver di Chrome. Keduanya ada di Lega.</p></details>
+      <details><summary>Apakah Lega aman?</summary><p>Lega memakai API resmi Windows (EmptyWorkingSet dan NtSetSystemInformation). Proses penting Windows tidak pernah dijeda oleh Mode Game, pembersih disk tidak mengikuti symlink/junction, dan startup hanya dinonaktifkan (tidak dihapus), sama seperti Task Manager.</p></details>
+      <details><summary>Apakah ada data yang dikirim ke internet?</summary><p>Tidak, selain pengecekan versi di GitHub. Ekstensi Lega Tabs hanya membaca judul, alamat, dan status tab, tidak pernah isi halaman, dan datanya hanya dikirim ke Lega di PC Anda.</p></details>
+      <details><summary>Widget-nya menghalangi game atau video?</summary><p>Tidak. Lega otomatis bersembunyi saat ada game atau video layar penuh, dan bisa disembunyikan kapan saja dengan Ctrl+Alt+H. Area di sekitar pulau tetap bisa diklik.</p></details>
+      <details><summary>Bisa untuk Edge atau Brave?</summary><p>Bisa. Aktifkan "Ikutkan Edge, Brave, Opera, Vivaldi" di pengaturan. Ekstensi Lega Tabs juga bisa dipasang di Edge dan Brave.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL ================= -->
+<section class="final" aria-labelledby="h-final" style="padding-top:40px">
+  <div class="wrap">
+    <div class="box">
+      <span class="eyebrow">Gratis · Windows 10 &amp; 11</span>
+      <h2 id="h-final">Bikin PC lega lagi, sekarang.</h2>
+      <p class="lead" style="margin:0 auto">Pasang dalam satu menit. Tanpa iklan, tanpa akun.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/Najib97/Lega-Download/releases/latest/download/Lega-Setup.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
+          Download Lega
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/Najib97/Lega-Download/releases">Catatan rilis</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Berkah Tech · Lega</span>
+    <span><a href="https://github.com/Najib97/Lega-Download">GitHub</a> · <a href="https://github.com/Najib97/Lega-Download/issues">Laporkan masalah</a> · Dibuat dengan Rust &amp; egui</span>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="Gambar diperbesar">
+  <form method="dialog"><button aria-label="Tutup">×</button></form>
+  <img id="lb-img" alt="" />
+</dialog>
+
+<script>
+// Demo pulau: sorot/klik untuk membuka; berganti sendiri bila tidak disentuh
+(() => {
+  const el = document.getElementById('island');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let touched = false;
+  const set = (open) => { el.classList.toggle('open', open); el.setAttribute('aria-expanded', open); };
+  el.addEventListener('mouseenter', () => { touched = true; set(true); });
+  el.addEventListener('mouseleave', () => set(false));
+  el.addEventListener('click', () => { touched = true; set(!el.classList.contains('open')); });
+  if (!reduce) setInterval(() => { if (!touched) set(!el.classList.contains('open')); }, 3200);
+})();
+
+// Galeri: tab pilihan + lightbox
+(() => {
+  const img = document.getElementById('main-img'), cap = document.getElementById('main-cap');
+  document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-selected', x === t));
+    img.src = t.dataset.src; cap.textContent = t.dataset.cap; img.alt = t.dataset.cap;
+  }));
+  const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img');
+  const open = (src, alt) => { lbImg.src = src; lbImg.alt = alt || ''; lb.showModal(); };
+  document.getElementById('main-shot').addEventListener('click', () => open(img.src, img.alt));
+  document.querySelectorAll('.minis .shot').forEach((b) => b.addEventListener('click', () => open(b.dataset.full, b.querySelector('img').alt)));
+  lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+})();
+</script>
+</body>
+</html>
