@@ -4,376 +4,701 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Lega — Bikin PC lega lagi</title>
-<meta name="description" content="Lega: widget pulau untuk Windows. Bersihkan RAM Chrome, tidurkan tab yang lama tidak dibuka, Mode Game, monitor sistem, pembersih disk, dan manajer startup. Gratis." />
+<meta name="description" content="Lega: widget kapsul di tepi layar Windows. Bersihkan RAM Chrome, tidurkan tab yang lama tidak dibuka, Mode Game, monitor sistem, pembersih disk, dan manajer startup. Gratis." />
 <meta property="og:title" content="Lega — Bikin PC lega lagi" />
-<meta property="og:description" content="Widget pulau ala Dynamic Island untuk Windows: RAM Chrome, tidurkan tab, Mode Game, dan kesehatan PC. Gratis untuk Windows 10/11." />
-<meta property="og:image" content="https://najib97.github.io/Lega-Download/images/dash-memory.png" />
-<meta name="theme-color" content="#04060b" />
+<meta property="og:description" content="Widget kapsul di tepi layar Windows: RAM Chrome, tidurkan tab, Mode Game, dan kesehatan PC. Gratis untuk Windows 10/11." />
+<meta property="og:image" content="https://najib97.github.io/Lega-Download/images/dash-memory.png?v=1.0.1" />
+<meta name="theme-color" content="#0b1120" />
 <link rel="icon" href="images/icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script>
+  (function () { var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t); })();
+</script>
 <style>
-/* =========================================================
-   Lega — landing 1.0 · Dark OLED + aksen hijau
-   ========================================================= */
+/* =====================================================================
+   Lega — landing 1.1 · "Panel instrumen"
+   Grid Swiss + palet aplikasi Lega (dark OLED / terang), huruf keluarga NaJiB.
+   ===================================================================== */
+:root, :root[data-theme="dark"] {
+  --bg: #0b1120; --bg-2: #0f172a; --card: #131c2e; --raised: #1b2336;
+  --line: rgba(148,163,184,.15); --line-2: rgba(148,163,184,.3);
+  --fg: #f8fafc; --fg2: #cbd5e1; --muted: #94a3b8;
+  --acc: #22c55e; --acc-hi: #4ade80; --acc-ink: #052e16; --acc-text: #4ade80; --acc-soft: rgba(34,197,94,.12);
+  --warn: #f59e0b; --info: #38bdf8; --violet: #a78bfa; --teal: #2dd4bf; --danger: #f87171;
+  --grid: rgba(255,255,255,.03); --grid-2: rgba(255,255,255,.055);
+  --shadow: rgba(0,0,0,.55); --nav: rgba(11,17,32,.78);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #f1f5f9; --bg-2: #ffffff; --card: #ffffff; --raised: #e8edf3;
+  --line: rgba(15,23,42,.1); --line-2: rgba(15,23,42,.22);
+  --fg: #0f172a; --fg2: #334155; --muted: #5b6b80;
+  --acc: #15803d; --acc-hi: #166534; --acc-ink: #ffffff; --acc-text: #15803d; --acc-soft: rgba(22,163,74,.1);
+  --warn: #b45309; --info: #0369a1; --violet: #7c3aed; --teal: #0f766e; --danger: #dc2626;
+  --grid: rgba(15,23,42,.035); --grid-2: rgba(15,23,42,.06);
+  --shadow: rgba(15,23,42,.18); --nav: rgba(241,245,249,.85);
+  color-scheme: light;
+}
 :root {
-  --ink: #04060b; --ink-2: #0b1120; --card: #111a2c; --card-2: #1b2336;
-  --line: rgba(148,163,184,.14); --line-2: rgba(148,163,184,.26);
-  --text: #f8fafc; --text-2: #cbd5e1; --muted: #94a3b8;
-  --green: #22c55e; --green-2: #4ade80; --green-ink: #052e16; --green-soft: rgba(34,197,94,.14);
-  --blue: #38bdf8; --violet: #a78bfa; --amber: #f59e0b; --red: #f87171;
+  --display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
   --sans: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
-  --max: 1160px;
-  --ease: cubic-bezier(.22,1,.36,1);
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --hand: "Architects Daughter", "Segoe Print", cursive;
+  --logo: "Instrument Serif", Georgia, serif;
+  --win: "Segoe UI Variable Text", "Segoe UI", "Plus Jakarta Sans", system-ui, sans-serif;
+  --ease: cubic-bezier(.16,1,.3,1);
+  --spring: cubic-bezier(.34,1.32,.52,1);
+  --max: 1200px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { background: var(--ink); color: var(--text); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body {
+  background:
+    linear-gradient(var(--grid-2) 1px, transparent 1px) 0 0 / 128px 128px,
+    linear-gradient(90deg, var(--grid-2) 1px, transparent 1px) 0 0 / 128px 128px,
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
+    var(--bg);
+  color: var(--fg); font: 16.5px/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  transition: background-color .4s, color .4s;
+}
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; display: block; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 10px; }
-.wrap { max-width: var(--max); margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
-.eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 700 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--green); }
-.eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; border-radius: 2px; }
-h1, h2, h3 { line-height: 1.15; letter-spacing: -.02em; }
-h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 800; margin: 14px 0 14px; }
-.lead { color: var(--text-2); font-size: clamp(16px, 1.6vw, 18px); max-width: 640px; }
-section { padding: clamp(72px, 9vw, 120px) 0; }
+:focus-visible { outline: 2px solid var(--info); outline-offset: 3px; border-radius: 8px; }
+.wrap { max-width: var(--max); margin: 0 auto; padding-left: max(22px, env(safe-area-inset-left)); padding-right: max(22px, env(safe-area-inset-right)); }
+.mono { font-family: var(--mono); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- tombol ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 22px; border-radius: 14px; font: 700 15.5px var(--sans); transition: transform .25s var(--ease), background-color .2s, border-color .2s, box-shadow .25s; }
+.btn svg { width: 19px; height: 19px; flex: none; }
+.btn small { font: 500 12.5px var(--mono); opacity: .75; }
+.btn-acc { background: var(--acc); color: var(--acc-ink); box-shadow: 0 12px 28px -14px var(--acc), inset 0 1px 0 rgba(255,255,255,.25); }
+.btn-acc:hover { background: var(--acc-hi); transform: translateY(-2px); }
+:root[data-theme="dark"] .btn-acc:hover { color: var(--acc-ink); }
+.btn-acc:active { transform: translateY(0) scale(.98); }
+.btn-line { border: 1px solid var(--line-2); background: var(--card); }
+.btn-line:hover { border-color: var(--acc); transform: translateY(-2px); }
 
 /* ---------- nav ---------- */
-.nav { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); background: rgba(4,6,11,.72); border-bottom: 1px solid var(--line); }
-.nav .wrap { display: flex; align-items: center; gap: 22px; height: 64px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; }
-.brand img { width: 30px; height: 30px; border-radius: 8px; }
-.nav nav { display: flex; gap: 22px; margin-left: auto; color: var(--text-2); font-size: 14.5px; font-weight: 600; }
-.nav nav a { transition: color .2s; }
-.nav nav a:hover { color: var(--text); }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 14px; font-weight: 700; font-size: 15.5px; transition: transform .2s var(--ease), background .2s, border-color .2s; }
-.btn svg { width: 20px; height: 20px; flex: none; }
-.btn-primary { background: var(--green); color: var(--green-ink); box-shadow: 0 10px 30px -10px rgba(34,197,94,.6); }
-.btn-primary:hover { background: var(--green-2); transform: translateY(-1px); }
-.btn-ghost { border: 1px solid var(--line-2); color: var(--text); background: rgba(255,255,255,.03); }
-.btn-ghost:hover { border-color: rgba(148,163,184,.5); transform: translateY(-1px); }
-.nav .btn { min-height: 40px; padding: 0 16px; font-size: 14px; border-radius: 12px; }
+.nav { position: sticky; top: 0; z-index: 40; background: var(--nav); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+.nav.scrolled { border-bottom-color: var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 24px; height: 68px; }
+.crumb { display: inline-flex; align-items: center; gap: 10px; font: 400 26px/1 var(--logo); letter-spacing: -.01em; }
+.crumb img { width: 30px; height: 30px; border-radius: 8px; transition: rotate .45s var(--spring); }
+.crumb:hover img { rotate: -8deg; }
+.crumb .home { color: var(--muted); transition: color .2s; }
+.crumb .home:hover { color: var(--acc-text); }
+.crumb .sep { color: var(--line-2); font: 400 18px var(--mono); }
+.crumb b { font-weight: 400; } .crumb b i { font-style: normal; color: var(--acc-text); }
+.nav-links { display: flex; gap: 26px; margin-left: auto; font-size: 14.5px; font-weight: 600; color: var(--fg2); }
+.nav-links a { position: relative; padding: 6px 0; }
+.nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--acc); transform: scaleX(0); transform-origin: right; transition: transform .35s var(--ease); }
+.nav-links a:hover { color: var(--fg); } .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+.toggle { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--line-2); border-radius: 12px; transition: border-color .2s, color .2s, transform .35s var(--spring); }
+.toggle:hover { border-color: var(--acc); color: var(--acc-text); }
+.toggle:active { transform: rotate(-25deg) scale(.92); }
+.toggle svg { width: 18px; height: 18px; }
+[data-theme="dark"] .i-moon, [data-theme="light"] .i-sun { display: none; }
+.nav .btn { min-height: 42px; padding: 0 16px; font-size: 14px; border-radius: 12px; }
+.progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--acc); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+@media (max-width: 880px) { .nav-links { display: none; } .toggle { margin-left: auto; } }
+@media (max-width: 520px) { .crumb .home, .crumb .sep { display: none; } .nav .btn span { display: none; } }
 
 /* ---------- hero ---------- */
-.hero { padding-top: clamp(56px, 8vw, 96px); position: relative; }
-.hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 640px; background: radial-gradient(600px 300px at 70% 30%, rgba(34,197,94,.16), transparent 70%), radial-gradient(500px 260px at 20% 10%, rgba(56,189,248,.10), transparent 70%); pointer-events: none; z-index: -1; }
-.hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
-.hero h1 { font-size: clamp(40px, 6.2vw, 74px); font-weight: 800; letter-spacing: -.035em; margin: 18px 0 18px; }
-.hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--green), var(--green-2) 55%, var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 18px; }
-.meta { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font-size: 13.5px; }
-.meta span { display: inline-flex; align-items: center; gap: 7px; }
-.meta svg { width: 15px; height: 15px; color: var(--green); }
+.hero { padding: clamp(40px, 6vw, 72px) 0 clamp(60px, 8vw, 100px); }
+.hero-grid { display: grid; grid-template-columns: 1fr minmax(0, 560px); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font: 500 13px var(--mono); color: var(--muted); }
+.kicker .live { display: inline-flex; align-items: center; gap: 8px; color: var(--acc-text); }
+.kicker .live i { width: 8px; height: 8px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 0 var(--acc); animation: ping 2.4s var(--ease) infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.55); } 70%, 100% { box-shadow: 0 0 0 9px rgba(34,197,94,0); } }
+h1 { font: 800 clamp(48px, 7.4vw, 96px)/.95 var(--display); letter-spacing: -.045em; margin: 22px 0 26px; }
+h1 .line { display: block; overflow: hidden; padding-bottom: .06em; }
+h1 .line > span { display: inline-block; }
+h1 .lega { position: relative; color: var(--acc-text); }
+h1 .lega svg { position: absolute; left: -2%; bottom: -.1em; width: 104%; height: .32em; overflow: visible; color: var(--acc); }
+h1 .lega path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.lead { color: var(--fg2); font-size: clamp(16.5px, 1.6vw, 19px); max-width: 540px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 22px; }
+.checks { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: 13.5px; }
+.checks span { display: inline-flex; align-items: center; gap: 7px; }
+.checks svg { width: 15px; height: 15px; color: var(--acc-text); }
 
-/* layar tiruan + pulau */
-.screen { position: relative; aspect-ratio: 16 / 11; border-radius: 22px; border: 1px solid var(--line-2); overflow: hidden;
-  background: linear-gradient(160deg, #10203f 0%, #0b1428 45%, #081022 100%); box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); }
-.screen::after { content: ""; position: absolute; inset: 0; background: radial-gradient(420px 220px at 75% 85%, rgba(167,139,250,.18), transparent 70%), radial-gradient(380px 200px at 15% 80%, rgba(56,189,248,.14), transparent 70%); }
-.win { position: absolute; left: 7%; right: 7%; bottom: 9%; height: 46%; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid var(--line); }
-.win i { display: block; height: 9px; margin: 14px 16px 0; border-radius: 6px; background: rgba(255,255,255,.07); }
-.win i:nth-child(2) { width: 62%; } .win i:nth-child(3) { width: 78%; } .win i:nth-child(4) { width: 44%; }
-.island { position: absolute; z-index: 2; top: 0; left: 50%; width: min(330px, 84%); transform: translateX(-50%); height: 286px;
-  background: #04060b; border: 1px solid rgba(148,163,184,.22); border-top: 0; color: var(--text); cursor: pointer;
-  clip-path: inset(0 calc(50% - 118px) calc(100% - 40px) calc(50% - 118px) round 0 0 20px 20px);
-  transition: clip-path .32s var(--ease); }
-.island.open { clip-path: inset(0 0 0 0 round 0 0 24px 24px); transition-duration: .42s; }
-.pill { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 236px; height: 40px; display: flex; align-items: center; gap: 9px; padding: 0 16px; font-size: 13px; font-weight: 700; white-space: nowrap; transition: opacity .2s; }
-.island.open .pill { opacity: 0; }
-.ring { width: 18px; height: 18px; border-radius: 50%; background: conic-gradient(var(--amber) 0 76%, #1a2233 76% 100%); -webkit-mask: radial-gradient(circle 6px, transparent 98%, #000); mask: radial-gradient(circle 6px, transparent 98%, #000); flex: none; }
-.pill .pct { color: var(--amber); }
-.pill .sep { width: 1px; height: 18px; background: rgba(148,163,184,.25); }
-.pill .gb { color: var(--blue); }
-.panel { position: absolute; inset: 0; padding: 18px; opacity: 0; transition: opacity .2s; }
-.island.open .panel { opacity: 1; transition: opacity .25s .15s; }
-.panel .row { display: flex; align-items: baseline; gap: 10px; }
-.panel .big { font-size: 30px; font-weight: 800; color: var(--amber); }
-.panel .sub { color: var(--muted); font-size: 12px; line-height: 1.3; }
-.bar { height: 6px; border-radius: 6px; background: #121a2a; margin: 10px 0 14px; overflow: hidden; }
-.bar b { display: block; height: 100%; width: 76%; background: var(--amber); border-radius: 6px; }
-.kinds { display: grid; gap: 6px; font-size: 12px; color: var(--text-2); }
-.kinds div { display: grid; grid-template-columns: 92px 1fr 52px; align-items: center; gap: 8px; }
-.kinds span { height: 6px; border-radius: 6px; background: #121a2a; overflow: hidden; }
-.kinds span b { display: block; height: 100%; border-radius: 6px; }
-.clean { margin-top: 14px; height: 46px; border-radius: 10px; background: var(--green); color: var(--green-ink); display: flex; flex-direction: column; justify-content: center; padding: 0 14px; font-weight: 800; font-size: 14px; line-height: 1.2; }
-.clean small { font-weight: 600; font-size: 11px; opacity: .8; }
-.chips3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; margin-top: 8px; }
-.chips3 span { height: 30px; border-radius: 8px; background: #27324a; display: grid; place-items: center; font-size: 11.5px; font-weight: 700; }
-.hint { position: absolute; z-index: 3; bottom: 12px; left: 50%; transform: translateX(-50%); font-size: 12px; color: var(--muted); background: rgba(4,6,11,.6); border: 1px solid var(--line); padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+/* desktop tiruan */
+.desk { position: relative; height: var(--dh, 690px); border-radius: 22px; overflow: hidden; border: 1px solid var(--line-2);
+  background: linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(165deg, #142342, #0b1428 55%, #0a1020);
+  box-shadow: 0 50px 90px -40px var(--shadow); transition: height .5s var(--ease); }
+.desk .wnd { position: absolute; border-radius: 10px; border: 1px solid rgba(148,163,184,.16); background: rgba(255,255,255,.035); }
+.desk .wnd::before { content: ""; display: block; height: 26px; border-bottom: 1px solid rgba(148,163,184,.12); background: rgba(255,255,255,.03); }
+.desk .wnd i { display: block; height: 8px; margin: 12px 14px 0; border-radius: 5px; background: rgba(255,255,255,.06); }
+.desk .w1 { left: 6%; bottom: 9%; width: 54%; height: 34%; } .desk .w1 i:nth-child(2) { width: 60%; }
+.desk .w2 { right: 5%; bottom: 16%; width: 40%; height: 30%; } .desk .w2 i:nth-child(1) { width: 70%; }
+.desk .tbar { position: absolute; left: 0; right: 0; bottom: 0; height: 38px; background: rgba(5,8,15,.7); border-top: 1px solid rgba(148,163,184,.12); display: flex; justify-content: center; align-items: center; gap: 10px; }
+.desk .tbar i { width: 20px; height: 20px; border-radius: 5px; background: rgba(255,255,255,.12); }
+.desk .tbar i:first-child { background: #38bdf8; opacity: .7; }
+.desk .tbar b { position: absolute; right: 14px; font: 500 11px var(--mono); color: #94a3b8; }
+.hand-note { position: absolute; z-index: 5; font: 400 20px/1.2 var(--hand); color: var(--acc-text); rotate: -4deg; pointer-events: none; }
+.hand-note svg { display: block; width: 64px; height: 40px; color: var(--acc); }
+.desk-wrap { position: relative; }
+.hero-note { left: -168px; top: 70px; }
+@media (prefers-reduced-motion: no-preference) { .hero-note { animation: fade .8s var(--ease) 1.6s both; } }
+.hero-note svg { margin: 2px 0 0 90px; }
+@media (max-width: 1240px) { .hero-note { display: none; } }
 
-/* ---------- masalah ---------- */
-.problem { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
-.stat { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
-.stat b { display: block; font-size: 34px; font-weight: 800; letter-spacing: -.02em; }
-.stat p { color: var(--text-2); font-size: 15px; margin-top: 6px; }
+/* ---------- WIDGET LEGA (replika panel asli) ---------- */
+.isl { --pw: 300px; --z: 1; position: absolute; z-index: 3; top: var(--gap, 8px); left: 50%; width: 384px; translate: -50% 0; zoom: var(--z);
+  font-family: var(--win); color: #f8fafc; background: #0b0f19; border: 1px solid #222c40; border-radius: 22px;
+  clip-path: inset(0 calc(50% - var(--pw) / 2) calc(100% - 40px) calc(50% - var(--pw) / 2) round 20px);
+  transition: clip-path .34s var(--ease), top .45s var(--ease); box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); }
+.isl.open { clip-path: inset(0 0 0 0 round 22px); transition: clip-path .55s var(--spring), top .45s var(--ease); }
+.isl[data-gap="0"] { border-top: 0; border-radius: 0 0 22px 22px; }
+.isl[data-gap="0"]:not(.open) { clip-path: inset(0 calc(50% - var(--pw) / 2) calc(100% - 40px) calc(50% - var(--pw) / 2) round 0 0 20px 20px); }
+.isl[data-gap="0"].open { clip-path: inset(0 0 0 0 round 0 0 22px 22px); }
+.pill { position: absolute; top: 0; left: 50%; translate: -50% 0; height: 40px; display: flex; align-items: center; gap: 9px; padding: 0 18px; white-space: nowrap; font-size: 14px; font-weight: 700; cursor: pointer; transition: opacity .2s; }
+.isl.open .pill { opacity: 0; pointer-events: none; }
+.ring { width: 20px; height: 20px; border-radius: 50%; flex: none; background: conic-gradient(var(--rc, #f59e0b) calc(var(--rp, 79) * 1%), #1f2a3d 0); -webkit-mask: radial-gradient(circle 6px, transparent 97%, #000); mask: radial-gradient(circle 6px, transparent 97%, #000); transition: --rp .6s; }
+.pill .pct { color: var(--rc, #f59e0b); } .pill .u { color: #94a3b8; font-weight: 600; }
+.pill .sep { width: 1px; height: 18px; background: #2a364d; margin: 0 3px; }
+.pill svg { width: 17px; height: 17px; }
+.pill .ic-blue { color: #38bdf8; } .pill .ic-green { color: #22c55e; }
+.pill .swap { display: inline-flex; align-items: center; gap: 8px; animation: pillin .35s var(--ease); }
+@keyframes pillin { from { opacity: 0; transform: translateY(6px); filter: blur(3px); } }
+.pnl { padding: 14px 16px 14px; opacity: 0; transition: opacity .15s; }
+.isl.open .pnl { opacity: 1; transition: opacity .3s .12s; }
+.isl:not(.open) .pnl { pointer-events: none; }
+.p-head { display: flex; align-items: center; gap: 10px; }
+.p-head .logo { width: 28px; height: 28px; border-radius: 7px; background: #1b2336; display: grid; place-items: center; color: #22c55e; }
+.p-head .logo svg { width: 18px; height: 18px; }
+.p-head b { font-size: 17px; }
+.p-head .acts { margin-left: auto; display: flex; gap: 4px; }
+.ib { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; color: #cbd5e1; transition: background-color .15s, color .15s, transform .15s; }
+.ib:hover { background: #273248; } .ib:active { transform: scale(.92); }
+.ib svg { width: 17px; height: 17px; }
+.ib.on { background: #233251; color: #7dd3fc; }
+.p-ram { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+.p-ram .big { font-size: 36px; font-weight: 700; letter-spacing: -.02em; color: var(--rc, #f59e0b); min-width: 86px; font-variant-numeric: tabular-nums; transition: color .4s; }
+.p-ram .sub { font-size: 13px; line-height: 1.35; color: #94a3b8; } .p-ram .sub b { display: block; color: #e2e8f0; font-weight: 600; font-size: 14px; font-variant-numeric: tabular-nums; }
+.p-ram svg.spark { margin-left: auto; width: 96px; height: 34px; color: var(--rc, #f59e0b); overflow: visible; }
+.p-bar { height: 7px; border-radius: 7px; background: #070b14; margin: 10px 0 12px; overflow: hidden; }
+.p-bar b { display: block; height: 100%; border-radius: 7px; background: var(--rc, #f59e0b); width: calc(var(--rp, 79) * 1%); transition: background-color .4s; }
+.p-stats { display: flex; gap: 14px; font-size: 13px; color: #94a3b8; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.p-stats b { font-weight: 600; } .c-cpu { color: #22c55e; } .c-gpu { color: #a78bfa; } .c-disk { color: #2dd4bf; } .c-net { color: #38bdf8; }
+.p-div { height: 1px; background: #1e293b; margin: 12px 0; }
+.p-chrome { display: flex; align-items: center; gap: 9px; font-size: 15px; }
+.p-chrome svg { width: 18px; height: 18px; color: #38bdf8; }
+.p-chrome small { margin-left: auto; color: #94a3b8; font-size: 13px; font-variant-numeric: tabular-nums; }
+.kinds { display: grid; gap: 7px; margin: 10px 0 12px; font-size: 13.5px; }
+.kind { display: grid; grid-template-columns: 10px 110px 1fr 104px; align-items: center; gap: 8px; color: #e2e8f0; }
+.kind > i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.kind .tr { height: 7px; border-radius: 7px; background: #1b2336; overflow: hidden; }
+.kind .tr b { display: block; height: 100%; min-width: 7px; border-radius: 7px; background: var(--c); width: var(--w, 50%); transition: width .2s linear; }
+.kind span:last-child { text-align: right; font-variant-numeric: tabular-nums; font-size: 13px; }
+.kind small { color: #94a3b8; }
+.clean { position: relative; overflow: hidden; width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; padding: 11px 16px; border-radius: 10px; background: #22c55e; color: #052e16; transition: background-color .15s, transform .15s; }
+.clean:hover { background: #4ade80; } .clean:active { transform: scale(.985); }
+.clean svg { width: 22px; height: 22px; flex: none; }
+.clean b { display: block; font-size: 16px; } .clean small { display: block; font-size: 12.5px; color: #14532d; font-weight: 600; }
+.clean::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); transform: translateX(-100%); }
+.clean.busy::after { animation: sweep .8s var(--ease) infinite; }
+@keyframes sweep { to { transform: translateX(100%); } }
+.p-row { display: grid; gap: 8px; margin-top: 8px; }
+.p-row.two { grid-template-columns: 1fr 1fr; } .p-row.three { grid-template-columns: 1fr 1fr 1fr; }
+.pb { height: 38px; border-radius: 8px; background: #1b2336; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: #f1f5f9; transition: background-color .15s, box-shadow .2s, transform .15s, color .2s; }
+.pb:hover { background: #273248; } .pb:active { transform: scale(.97); }
+.pb svg { width: 16px; height: 16px; flex: none; }
+.pb:disabled { color: #475569; background: #151d2d; cursor: not-allowed; }
+.pb.on { box-shadow: inset 0 0 0 1.5px #22c55e; color: #4ade80; background: rgba(34,197,94,.1); }
+.pb.left { justify-content: flex-start; padding-left: 12px; }
+.media { display: flex; align-items: center; gap: 4px; margin-top: 10px; color: #cbd5e1; font-size: 13px; }
+.media .ib { width: 30px; height: 30px; } .media span { margin-left: 8px; color: #94a3b8; }
+.sw { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 13.5px; color: #e2e8f0; text-align: left; }
+.sw i { width: 18px; height: 18px; border-radius: 50%; background: #273248; box-shadow: inset 0 0 0 1px #334155; transition: background-color .2s, box-shadow .2s; position: relative; }
+.sw[aria-checked="true"] i { background: #22c55e; box-shadow: none; }
+.sw[aria-checked="true"] i::after { content: ""; position: absolute; left: 6px; top: 3px; width: 4px; height: 8px; border: solid #052e16; border-width: 0 2px 2px 0; rotate: 45deg; }
+.tw { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 13px; color: #cbd5e1; }
+.tw svg { width: 12px; height: 12px; transition: rotate .3s var(--ease); }
+.tw[aria-expanded="true"] svg { rotate: 90deg; }
+.tw-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--ease); }
+.tw-body.open { grid-template-rows: 1fr; }
+.tw-body > div { overflow: hidden; }
+.tw-in { display: grid; gap: 8px; padding: 10px 0 2px; font-size: 12.5px; color: #94a3b8; }
+.tw-in label { display: grid; grid-template-columns: 56px 1fr 52px; align-items: center; gap: 10px; }
+.tw-in output { text-align: right; color: #e2e8f0; font-variant-numeric: tabular-nums; }
+.tw-in input { accent-color: #22c55e; width: 100%; }
+.p-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; font-size: 13px; color: #94a3b8; }
+.p-foot .pb { height: 32px; padding: 0 12px; font-size: 13px; }
+.p-foot #lastMsg { transition: color .3s; } .p-foot #lastMsg.fresh { color: #4ade80; }
 
-/* ---------- fitur ---------- */
-.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px; }
-.f { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; transition: border-color .2s, transform .2s var(--ease); }
-.f:hover { border-color: var(--line-2); transform: translateY(-2px); }
-.f .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--green-soft); color: var(--green); margin-bottom: 16px; }
-.f .ico svg { width: 22px; height: 22px; }
-.f h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
-.f p { color: var(--text-2); font-size: 14.5px; }
-.f.wide { grid-column: span 2; }
-.f.full { grid-column: 1 / -1; }
-.keys { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-kbd { font: 600 12.5px/1 var(--sans); background: var(--card-2); border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 7px; padding: 6px 9px; color: var(--text); }
+/* ---------- section ---------- */
+section { padding: clamp(72px, 9vw, 120px) 0; }
+body { counter-reset: sec; }
+.s-head { display: flex; align-items: baseline; gap: 16px; padding-bottom: 18px; margin-bottom: 14px; border-bottom: 1px solid var(--line); counter-increment: sec; }
+.s-head::before { content: "(" counter(sec, decimal-leading-zero) ")"; font: 500 14px var(--mono); color: var(--acc-text); }
+.s-head small { margin-left: auto; font: 500 13px var(--mono); color: var(--muted); }
+h2 { font: 800 clamp(32px, 4.6vw, 56px)/1.02 var(--display); letter-spacing: -.04em; margin: 22px 0 14px; max-width: 820px; }
+h2 em { font-style: normal; color: var(--acc-text); }
+.s-lead { color: var(--fg2); max-width: 620px; font-size: 17px; }
 
-/* ---------- galeri ---------- */
-.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 34px 0 18px; }
-.tab { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--text-2); font-weight: 700; font-size: 14px; transition: all .2s; min-height: 40px; }
-.tab[aria-selected="true"] { background: var(--green-soft); border-color: rgba(34,197,94,.5); color: var(--green); }
-.shot { display: block; width: 100%; border-radius: 16px; border: 1px solid var(--line-2); overflow: hidden; background: var(--ink-2); cursor: zoom-in; }
-.shot img { width: 100%; height: auto; }
-.cap { color: var(--muted); font-size: 14px; margin-top: 12px; }
-.minis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
-.minis .shot { aspect-ratio: 16/10; }
-.minis .shot img { height: 100%; object-fit: cover; object-position: top left; }
-dialog { border: 0; padding: 0; background: transparent; max-width: min(1200px, 94vw); margin: auto; }
-dialog::backdrop { background: rgba(2,4,8,.86); backdrop-filter: blur(4px); }
-dialog img { border-radius: 14px; max-height: 88vh; width: auto; }
-dialog form { position: absolute; top: -48px; right: 0; }
-dialog button { width: 40px; height: 40px; border-radius: 50%; background: var(--card-2); border: 1px solid var(--line-2); font-size: 20px; }
+/* ---------- 01 atur widget ---------- */
+.dock { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: 42px; align-items: start; }
+.mon { position: relative; container-type: inline-size; }
+.screen { position: relative; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; border: 1px solid var(--line-2); touch-action: none;
+  background: linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px) 0 0 / 4% 6.4%, linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px) 0 0 / 4% 6.4%, linear-gradient(160deg, #13213f, #0a1226 60%, #0a0f1d); }
+.screen .wnd { position: absolute; border-radius: 1cqw; border: 1px solid rgba(148,163,184,.14); background: rgba(255,255,255,.03); }
+.screen .wnd::before { content: ""; display: block; height: 3.2cqw; border-bottom: 1px solid rgba(148,163,184,.1); }
+.screen .wnd i { display: block; height: .9cqw; margin: 1.6cqw 1.8cqw 0; border-radius: 1cqw; background: rgba(255,255,255,.05); }
+.screen .w1 { left: 14%; top: 22%; width: 46%; height: 50%; } .screen .w1 i:nth-child(2) { width: 55%; }
+.screen .w2 { left: 52%; top: 36%; width: 34%; height: 40%; background: rgba(20,30,52,.9); } .screen .w2 i:first-child { width: 70%; }
+.screen .zone { position: absolute; opacity: 0; transition: opacity .2s; background: rgba(34,197,94,.16); }
+.screen.dragging .zone.hot { opacity: 1; }
+.zone.z-top { left: 0; right: 0; top: 0; height: 5%; } .zone.z-bottom { left: 0; right: 0; bottom: 0; height: 5%; }
+.zone.z-left { top: 0; bottom: 0; left: 0; width: 3.2%; } .zone.z-right { top: 0; bottom: 0; right: 0; width: 3.2%; }
+.mini { position: absolute; background: #05070c; border: 1px solid rgba(148,163,184,.22); color: #f8fafc; cursor: grab; overflow: hidden;
+  transition: left .5s var(--spring), top .5s var(--spring), width .45s var(--spring), height .45s var(--spring), border-radius .3s; box-shadow: 0 12px 30px -10px rgba(0,0,0,.7); }
+.screen.dragging .mini { transition: width .3s var(--ease), height .3s var(--ease), border-radius .3s; cursor: grabbing; }
+.mini .mp { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: .9cqw; font: 700 1.5cqw var(--win); white-space: nowrap; transition: opacity .2s; }
+.mini .mp .ring { width: 2cqw; height: 2cqw; -webkit-mask: radial-gradient(circle .62cqw, transparent 97%, #000); mask: radial-gradient(circle .62cqw, transparent 97%, #000); }
+.mini.v .mp { flex-direction: column; font-size: 1.3cqw; }
+.mini .mp .gb { color: #38bdf8; } .mini.v .mp .gb, .mini.v .mp .sep { display: none; }
+.mini .mp .sep { width: 1px; height: 1.9cqw; background: #2a364d; }
+.mini .mo { position: absolute; inset: 0; padding: 1.7cqw; display: grid; align-content: start; gap: 1.2cqw; opacity: 0; transition: opacity .2s; }
+.mini.open .mp { opacity: 0; } .mini.open .mo { opacity: 1; transition: opacity .3s .15s; }
+.mo b { font: 700 3.6cqw/1 var(--win); color: #f59e0b; }
+.mo i { display: block; height: .75cqw; border-radius: 1cqw; background: #1b2336; }
+.mo i.am { background: linear-gradient(90deg, #f59e0b 79%, #1b2336 0); }
+.mo i.s1 { width: 80%; } .mo i.s2 { width: 64%; } .mo i.s3 { width: 72%; }
+.mo em { display: block; height: 4.6cqw; border-radius: .9cqw; background: #22c55e; margin-top: .4cqw; }
+.mon .hand-note { right: -10px; top: -46px; rotate: 3deg; }
+.mon .hand-note svg { margin: -2px 0 0 40px; rotate: 30deg; }
+.ctl { display: grid; gap: 22px; }
+.ctl h3 { font: 700 13px var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin-bottom: 10px; }
+.seg { display: grid; grid-template-columns: repeat(4, 1fr); padding: 4px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); position: relative; }
+.seg .thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 4); border-radius: 10px; background: var(--acc-soft); box-shadow: inset 0 0 0 1px var(--acc); transform: translateX(calc(var(--i, 0) * 100%)); transition: transform .45s var(--spring); }
+.seg button { position: relative; min-height: 42px; font-weight: 700; font-size: 14px; color: var(--fg2); transition: color .2s; }
+.seg button[aria-pressed="true"] { color: var(--acc-text); }
+.range { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: center; }
+.range span { font-weight: 600; } .range output { font: 600 14px var(--mono); color: var(--acc-text); min-width: 64px; text-align: right; }
+.range input { grid-column: 1 / -1; width: 100%; accent-color: var(--acc); height: 28px; cursor: pointer; }
+.range small { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
+.chk { display: flex; align-items: center; gap: 12px; font-weight: 600; cursor: pointer; }
+.chk input { width: 20px; height: 20px; accent-color: var(--acc); }
+.cfg { font: 500 13px/1.8 var(--mono); color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; white-space: pre; overflow-x: auto; }
+.cfg b { color: var(--fg); font-weight: 500; } .cfg .k { color: var(--info); }
+.cfg b.flash { animation: flash .6s var(--ease); }
+@keyframes flash { from { background: var(--acc-soft); color: var(--acc-text); } }
 
-/* ---------- langkah ---------- */
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; counter-reset: s; }
-.step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
-.step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--green); color: var(--green-ink); font-weight: 800; margin-bottom: 14px; }
-.step h3 { font-size: 17px; margin-bottom: 6px; }
-.step p { color: var(--text-2); font-size: 14.5px; }
+/* ---------- 02 fitur ---------- */
+.feat { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); gap: clamp(24px, 4vw, 56px); margin-top: 42px; align-items: start; }
+.flist { list-style: none; border-top: 1px solid var(--line); }
+.fi { border-bottom: 1px solid var(--line); }
+.fi > button { width: 100%; display: grid; grid-template-columns: 44px 1fr 20px; align-items: center; gap: 8px; padding: 18px 4px; text-align: left; position: relative; }
+.fi .n { font: 500 13px var(--mono); color: var(--muted); transition: color .2s; }
+.fi .t { font: 700 clamp(18px, 1.7vw, 21px)/1.25 var(--display); letter-spacing: -.02em; transition: color .2s, transform .35s var(--ease); }
+.fi > button svg { width: 18px; height: 18px; color: var(--muted); transition: rotate .35s var(--ease), color .2s; }
+.fi > button:hover .t { transform: translateX(4px); }
+.fi.on .n, .fi.on > button svg { color: var(--acc-text); } .fi.on > button svg { rotate: 90deg; }
+.fi .bar { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--acc); transform: scaleX(0); transform-origin: 0 50%; }
+.fi.on.run .bar { animation: fill var(--dur, 6s) linear forwards; }
+@keyframes fill { to { transform: scaleX(1); } }
+.fi .d { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
+.fi.on .d { grid-template-rows: 1fr; }
+.fi .d > div { overflow: hidden; }
+.fi .d p { padding: 0 4px 20px 56px; color: var(--fg2); font-size: 15.5px; }
+.viewer { position: sticky; top: 96px; }
+.frame { position: relative; aspect-ratio: 1120 / 791; border-radius: 16px; overflow: hidden; border: 1px solid var(--line-2); background: #0f172a; box-shadow: 0 40px 80px -40px var(--shadow); cursor: zoom-in; display: block; width: 100%; }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; opacity: 0; transform: scale(1.03) translateY(8px); transition: opacity .5s var(--ease), transform .7s var(--ease); }
+.frame img.contain { object-fit: contain; object-position: center; padding: 18px; }
+.frame img.on { opacity: 1; transform: none; }
+.frame-cap { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; font: 500 13px var(--mono); color: var(--muted); }
 
-/* ---------- FAQ ---------- */
-.faq { margin-top: 34px; display: grid; gap: 10px; max-width: 860px; }
-.faq details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 20px; }
-.faq summary { list-style: none; cursor: pointer; padding: 18px 0; font-weight: 700; display: flex; justify-content: space-between; gap: 16px; min-height: 44px; }
+/* ---------- 03 shortcut ---------- */
+.keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 42px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.key { padding: 26px 22px 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: left; transition: background-color .25s; display: grid; gap: 14px; align-content: start; }
+.key:hover { background: var(--acc-soft); }
+.combo { display: flex; gap: 6px; flex-wrap: wrap; }
+kbd { font: 600 13px/1 var(--mono); min-width: 38px; text-align: center; padding: 10px 10px 9px; border-radius: 9px; background: var(--card); border: 1px solid var(--line-2); box-shadow: 0 3px 0 var(--line-2); color: var(--fg); transition: transform .12s, box-shadow .12s, background-color .2s, color .2s; }
+.key.down kbd, kbd.down { transform: translateY(3px); box-shadow: 0 0 0 var(--line-2); background: var(--acc); color: var(--acc-ink); border-color: var(--acc); }
+.key b { font: 700 19px var(--display); letter-spacing: -.02em; display: block; }
+.key p { color: var(--muted); font-size: 14px; }
+.toast { position: fixed; z-index: 60; top: 10px; left: 50%; translate: -50% -140%; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 18px; border-radius: 20px; background: #05070c; color: #f8fafc; border: 1px solid #222c40; font: 700 14px var(--win); white-space: nowrap; transition: translate .5s var(--spring); box-shadow: 0 20px 40px -16px rgba(0,0,0,.6); }
+.toast.show { translate: -50% 0; }
+.toast svg { width: 17px; height: 17px; color: #22c55e; }
+
+/* ---------- 04 spesifikasi & pasang ---------- */
+.specs { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 72px); margin-top: 42px; }
+.spec { display: grid; grid-template-columns: 170px 1fr; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.spec dt { font: 500 13px/1.9 var(--mono); color: var(--muted); }
+.spec dd { font-weight: 600; }
+.steps { list-style: none; counter-reset: st; display: grid; }
+.steps li { counter-increment: st; display: grid; grid-template-columns: 72px 1fr; gap: 8px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.steps li:first-child { border-top: 1px solid var(--line); }
+.steps li::before { content: counter(st, decimal-leading-zero); font: 800 40px/1 var(--display); color: var(--acc-text); letter-spacing: -.04em; }
+.steps b { display: block; font: 700 18px var(--display); margin-bottom: 4px; }
+.steps p { color: var(--fg2); font-size: 15px; }
+.files { display: grid; gap: 8px; margin-top: 22px; }
+.file { display: grid; grid-template-columns: 1fr auto auto; gap: 16px; align-items: center; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); transition: border-color .2s, transform .25s var(--ease); }
+.file:hover { border-color: var(--acc); transform: translateX(4px); }
+.file b { font: 600 14.5px var(--mono); } .file span { color: var(--muted); font-size: 13.5px; } .file small { font: 500 13px var(--mono); color: var(--muted); }
+.file svg { width: 18px; height: 18px; color: var(--acc-text); }
+
+/* ---------- 05 FAQ ---------- */
+.faq { margin-top: 36px; border-top: 1px solid var(--line); max-width: 900px; }
+.faq details { border-bottom: 1px solid var(--line); interpolate-size: allow-keywords; }
+.faq summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr 24px; gap: 16px; align-items: center; padding: 22px 4px; font: 700 clamp(17px, 1.6vw, 20px)/1.3 var(--display); letter-spacing: -.015em; transition: color .2s; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; color: var(--green); font-size: 22px; line-height: 1; transition: transform .2s; }
-.faq details[open] summary::after { transform: rotate(45deg); }
-.faq p { color: var(--text-2); padding: 0 0 18px; font-size: 15px; }
+.faq summary:hover { color: var(--acc-text); }
+.faq summary i { position: relative; width: 16px; height: 16px; justify-self: end; }
+.faq summary i::before, .faq summary i::after { content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 2px; background: var(--acc); border-radius: 2px; transition: rotate .35s var(--ease); }
+.faq summary i::after { rotate: 90deg; } .faq details[open] summary i::after { rotate: 0deg; }
+.faq details::details-content { height: 0; overflow: hidden; transition: height .4s var(--ease), content-visibility .4s allow-discrete; }
+.faq details[open]::details-content { height: auto; }
+.faq p { color: var(--fg2); padding: 0 40px 24px 4px; font-size: 15.5px; }
 
 /* ---------- final ---------- */
-.final { text-align: center; }
-.final .box { border-radius: 26px; border: 1px solid rgba(34,197,94,.3); padding: clamp(40px, 6vw, 72px) 24px; background: radial-gradient(500px 220px at 50% 0%, rgba(34,197,94,.18), transparent 70%), var(--card); }
-.final .cta { justify-content: center; }
-footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
-footer a:hover { color: var(--text); }
+.final { padding-top: 20px; }
+.final .box { position: relative; overflow: hidden; border-radius: 28px; border: 1px solid var(--line-2); background: var(--card); padding: clamp(40px, 6vw, 80px) clamp(24px, 5vw, 72px); display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: end; }
+.final h2 { margin-top: 0; font-size: clamp(36px, 5.4vw, 68px); }
+.final .meter { font: 500 13px var(--mono); color: var(--muted); }
+.final .meter .tr { height: 10px; border-radius: 10px; background: var(--raised); overflow: hidden; margin: 10px 0 8px; }
+.final .meter .tr b { display: block; height: 100%; width: 92%; border-radius: 10px; background: var(--danger); transition: width 1.6s var(--ease), background-color 1.2s; }
+.final.in .meter .tr b { width: 41%; background: var(--acc); }
+.final .meter span { display: flex; justify-content: space-between; }
+.final .cta { margin: 26px 0 0; }
+footer { border-top: 1px solid var(--line); margin-top: clamp(60px, 8vw, 100px); padding: 28px 0 40px; color: var(--muted); font: 400 13px var(--mono); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
+footer a:hover { color: var(--acc-text); }
 
-@media (max-width: 900px) {
-  .hero-grid { grid-template-columns: 1fr; }
-  .features, .problem, .steps { grid-template-columns: 1fr 1fr; }
-  .f.wide { grid-column: span 2; }
-.f.full { grid-column: 1 / -1; }
-  .nav nav { display: none; }
-  .nav .btn { margin-left: auto; }
+/* ---------- lightbox ---------- */
+dialog { border: 0; padding: 0; background: transparent; max-width: min(1200px, 94vw); margin: auto; overflow: visible; }
+dialog::backdrop { background: rgba(2,4,8,.86); backdrop-filter: blur(4px); }
+dialog[open] img { animation: zoomin .4s var(--ease); }
+@keyframes zoomin { from { opacity: 0; transform: scale(.96); } }
+dialog img { border-radius: 14px; max-height: 88vh; width: auto; }
+dialog form { position: absolute; top: -52px; right: 0; }
+dialog button { width: 42px; height: 42px; border-radius: 50%; background: #1b2336; color: #fff; border: 1px solid #334155; font-size: 22px; }
+
+/* ---------- gerak masuk ---------- */
+.rv { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--d, 0) * 80ms); }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  h1 .line > span { transform: translateY(105%); animation: up 1s var(--ease) forwards; animation-delay: calc(.1s + var(--l) * .12s); }
+  h1 .lega path { animation: draw .9s .9s var(--ease) forwards; }
+  .kicker, .lead, .cta, .checks { animation: fade .9s var(--ease) both; }
+  .kicker { animation-delay: 0s; } .lead { animation-delay: .45s; } .cta { animation-delay: .6s; } .checks { animation-delay: .75s; }
+  .desk { animation: rise 1.1s var(--ease) .25s both; }
 }
-@media (max-width: 600px) {
-  .features, .problem, .steps, .minis { grid-template-columns: 1fr; }
-  .f.wide { grid-column: auto; }
-}
+@keyframes up { to { transform: none; } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fade { from { opacity: 0; transform: translateY(14px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(30px) scale(.98); } }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0s !important; animation: none !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; scroll-behavior: auto !important; }
+  .rv { opacity: 1; transform: none; } h1 .lega path { stroke-dashoffset: 0; }
+}
+
+/* ---------- responsif ---------- */
+@media (max-width: 1000px) {
+  .hero-grid, .dock, .feat, .specs, .final .box { grid-template-columns: 1fr; }
+  .viewer { position: relative; top: 0; order: -1; }
+  .keys { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .keys { grid-template-columns: 1fr; }
+  .spec { grid-template-columns: 1fr; gap: 2px; }
+  .kind { grid-template-columns: 10px 96px 1fr 92px; }
+  .mon .hand-note { display: none; }
 }
 </style>
 </head>
 <body>
 
-<header class="nav">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></symbol>
+  <symbol id="i-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-ram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="1.5"/><path d="M7 10v4M11 10v4M15 10v4M6 17v3M18 17v3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3l6 6-3 1-4 4 1 5-2 1-4-4-5 5M9 11 5 9l-1 2 4 4"/></symbol>
+  <symbol id="i-pop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M16 11h.01M18 13.5h.01"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M18 5 9 12l9 7zM6 5v14"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m6 5 9 7-9 7zM18 5v14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4v16l13-8z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Lega, ke atas"><img src="images/icon.png" alt="" /> Lega</a>
-    <nav aria-label="Navigasi">
+    <a class="crumb" href="https://najib97.github.io/" aria-label="NaJiB. produk, lalu Lega">
+      <img src="images/icon.png" alt="" width="30" height="30" />
+      <span class="home">NaJiB.</span><span class="sep">/</span><b>Lega<i>.</i></b>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi">
+      <a href="#atur">Atur widget</a>
       <a href="#fitur">Fitur</a>
-      <a href="#tampilan">Tampilan</a>
-      <a href="#cara">Cara pasang</a>
+      <a href="#shortcut">Shortcut</a>
+      <a href="#pasang">Pasang</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-primary" href="https://github.com/Najib97/Lega-Download/releases/latest/download/Lega-Setup.exe">Download</a>
+    <button class="toggle" type="button" id="theme" aria-label="Ganti tema terang/gelap">
+      <svg class="i-sun"><use href="#i-sun"/></svg><svg class="i-moon"><use href="#i-moon"/></svg>
+    </button>
+    <a class="btn btn-acc dl" href="https://github.com/Najib97/Lega-Download/releases/latest/download/Lega-Setup.exe"><svg aria-hidden="true"><use href="#i-dl"/></svg><span>Download</span></a>
   </div>
+  <span class="progress" aria-hidden="true"></span>
 </header>
 
 <main id="top">
-<!-- ================= HERO ================= -->
+<!-- ===================== HERO ===================== -->
 <section class="hero" aria-labelledby="h1">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">Gratis untuk Windows 10 &amp; 11</span>
-      <h1 id="h1">Bikin PC <em>lega</em> lagi.</h1>
-      <p class="lead">Widget pulau ala Dynamic Island yang menempel di tepi layar. Sekali sorot: bersihkan RAM Chrome, tidurkan tab yang lama tidak dibuka, nyalakan Mode Game, dan lihat apa yang bikin PC lemot.</p>
+      <p class="kicker"><span class="live"><i></i>v<span data-ver>1.0.1</span></span><span>Windows 10 &amp; 11</span><span>gratis · tanpa iklan</span></p>
+      <h1 id="h1"><span class="line"><span style="--l:0">Bikin PC</span></span><span class="line"><span style="--l:1"><span class="lega">lega<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 13 C 40 5, 90 4, 130 8 S 185 14, 197 6" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg></span> lagi.</span></span></h1>
+      <p class="lead">Kapsul kecil di tepi layar yang membesar jadi panel saat disorot. Bersihkan RAM Chrome, tidurkan tab yang lama tidak dibuka, nyalakan Mode Game, dan lihat apa yang bikin PC lemot, tanpa membuka Task Manager.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="https://github.com/Najib97/Lega-Download/releases/latest/download/Lega-Setup.exe">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
-          Download Installer
-        </a>
-        <a class="btn btn-ghost" href="https://github.com/Najib97/Lega-Download/releases/latest/download/Lega-Portable.exe">Versi Portable</a>
+        <a class="btn btn-acc dl" href="https://github.com/Najib97/Lega-Download/releases/latest/download/Lega-Setup.exe"><svg aria-hidden="true"><use href="#i-dl"/></svg>Download Installer <small data-size="Lega-Setup.exe">4,0 MB</small></a>
+        <a class="btn btn-line dl" href="https://github.com/Najib97/Lega-Download/releases/latest/download/Lega-Portable.exe">Versi Portable</a>
       </div>
-      <div class="meta">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>±4 MB</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Tanpa hak Admin</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Tanpa iklan</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Update otomatis</span>
+      <div class="checks">
+        <span><svg aria-hidden="true"><use href="#i-chk"/></svg>Tanpa hak Admin</span>
+        <span><svg aria-hidden="true"><use href="#i-chk"/></svg>Di tray, bukan taskbar</span>
+        <span><svg aria-hidden="true"><use href="#i-chk"/></svg>Update otomatis</span>
       </div>
     </div>
 
-    <div class="screen" role="img" aria-label="Demo: kapsul Lega di tepi atas layar membesar menjadi panel">
-      <button class="island" id="island" type="button" aria-expanded="false" aria-label="Buka atau tutup panel demo Lega">
-        <span class="pill"><span class="ring"></span><span class="pct">76%</span><span style="color:var(--muted);font-weight:600">RAM</span><span class="sep"></span><span class="gb">Chrome 3,2 GB</span></span>
-        <span class="panel" aria-hidden="true">
-          <span class="row"><span class="big">76%</span><span class="sub">RAM terpakai<br>24,1 GB / 31,7 GB</span></span>
-          <span class="bar"><b></b></span>
-          <span class="kinds">
-            <div>Tab / halaman<span><b style="width:100%;background:var(--blue)"></b></span>2,1 GB</div>
-            <div>Ekstensi<span><b style="width:26%;background:var(--violet)"></b></span>552 MB</div>
-            <div>Browser utama<span><b style="width:17%;background:var(--green)"></b></span>357 MB</div>
-          </span>
-          <span class="clean">Bersihkan Chrome<small>Trim 26 proses · tab tetap terbuka</small></span>
-          <span class="chips3"><span>Mode Game</span><span>Tidurkan tab</span><span>⏱ 25′</span></span>
-        </span>
-      </button>
-      <div class="win" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <span class="hint" aria-hidden="true">Arahkan kursor ke pulau</span>
+    <div class="desk-wrap">
+    <div class="hand-note hero-note" aria-hidden="true">ini widget aslinya,<br>coba klik tombolnya
+      <svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6 C 22 4, 44 12, 58 30 M58 30 L 48 28 M58 30 L 57 20"/></svg></div>
+    <div class="desk" id="desk">
+      <div class="wnd w1" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="wnd w2" aria-hidden="true"><i></i><i></i></div>
+      <div class="tbar" aria-hidden="true"><i></i><i></i><i></i><i></i><b id="deskClock">--:--</b></div>
+
+      <!-- replika widget Lega -->
+      <div class="isl" id="isl" role="region" aria-label="Demo interaktif widget Lega">
+        <button class="pill" id="pill" type="button" aria-expanded="false" aria-controls="pnl" aria-label="Buka panel Lega"><span class="swap" id="pillBody"></span></button>
+        <div class="pnl" id="pnl">
+          <div class="p-head">
+            <span class="logo"><svg aria-hidden="true"><use href="#i-ram"/></svg></span><b>Lega</b>
+            <span class="acts">
+              <button class="ib on" type="button" id="pinBtn" aria-pressed="true" aria-label="Sematkan panel"><svg><use href="#i-pin"/></svg></button>
+              <a class="ib" href="#fitur" aria-label="Buka dasbor (lihat fitur)"><svg><use href="#i-pop"/></svg></a>
+              <button class="ib" type="button" id="closeBtn" aria-label="Tutup panel"><svg><use href="#i-x"/></svg></button>
+            </span>
+          </div>
+          <div class="p-ram">
+            <span class="big" data-b="pct">79%</span>
+            <span class="sub">RAM terpakai<b data-b="used">25.10 GB / 31.68 GB</b></span>
+            <svg class="spark" viewBox="0 0 96 34" aria-hidden="true"><path id="spark" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d=""/></svg>
+          </div>
+          <div class="p-bar"><b></b></div>
+          <div class="p-stats" aria-live="off">
+            <span>CPU <b class="c-cpu" data-b="cpu">43%</b></span><span>GPU <b class="c-gpu" data-b="gpu">2%</b></span><span>Disk <b class="c-disk" data-b="disk">0%</b></span><span>Net <b class="c-net" data-b="net">↓671K ↑39K</b></span>
+          </div>
+          <div class="p-div"></div>
+          <div class="p-chrome"><svg aria-hidden="true"><use href="#i-globe"/></svg><b>Chrome</b><small data-b="chrome">1.79 GB · 33 proses</small></div>
+          <div class="kinds">
+            <div class="kind" style="--c:#38bdf8"><i></i><span>Tab / halaman</span><span class="tr"><b data-w="tab"></b></span><span data-b="tab">1.18 GB <small>· 18×</small></span></div>
+            <div class="kind" style="--c:#22c55e"><i></i><span>Browser utama</span><span class="tr"><b data-w="main"></b></span><span data-b="main">281 MB <small>· 1×</small></span></div>
+            <div class="kind" style="--c:#a78bfa"><i></i><span>Ekstensi</span><span class="tr"><b data-w="ext"></b></span><span data-b="ext">220 MB <small>· 7×</small></span></div>
+            <div class="kind" style="--c:#f59e0b"><i></i><span>GPU</span><span class="tr"><b data-w="gpu"></b></span><span data-b="gpuk">55 MB <small>· 1×</small></span></div>
+          </div>
+          <button class="clean" type="button" id="cleanBtn"><svg aria-hidden="true"><use href="#i-bolt"/></svg><span><b>Bersihkan Chrome</b><small id="cleanSub">Trim 33 proses · tab tetap terbuka</small></span></button>
+          <div class="p-row two">
+            <button class="pb left" type="button" id="allBtn"><svg aria-hidden="true"><use href="#i-list"/></svg>Semua aplikasi</button>
+            <button class="pb left" type="button" id="cacheBtn" disabled title="Butuh Mode Admin"><svg aria-hidden="true"><use href="#i-layers"/></svg>Cache standby</button>
+          </div>
+          <div class="p-row three">
+            <button class="pb" type="button" id="gameBtn" aria-pressed="false"><svg aria-hidden="true"><use href="#i-game"/></svg>Mode Game</button>
+            <button class="pb" type="button" id="sleepBtn"><svg aria-hidden="true"><use href="#i-moon"/></svg>Tidurkan tab</button>
+            <button class="pb" type="button" id="pomoBtn" aria-pressed="false"><svg aria-hidden="true"><use href="#i-timer"/></svg><span id="pomoTxt">25′</span></button>
+          </div>
+          <div class="media">
+            <button class="ib" type="button" aria-label="Lagu sebelumnya" data-media="prev"><svg><use href="#i-prev"/></svg></button>
+            <button class="ib" type="button" aria-label="Putar atau jeda" id="playBtn"><svg><use href="#i-play" id="playIco"/></svg></button>
+            <button class="ib" type="button" aria-label="Lagu berikutnya" data-media="next"><svg><use href="#i-next"/></svg></button>
+            <span id="mediaTxt">Kontrol media</span>
+          </div>
+          <button class="sw" type="button" role="switch" aria-checked="false" id="autoSw"><i></i>Bersihkan otomatis saat RAM ≥ 85%</button>
+          <button class="tw" type="button" id="twBtn" aria-expanded="false" aria-controls="twBody"><svg aria-hidden="true"><use href="#i-chev"/></svg>Tampilan widget</button>
+          <div class="tw-body" id="twBody"><div><div class="tw-in">
+            <label>Jarak<input type="range" id="gapIn" min="0" max="48" value="8" /><output id="gapOut">8 px</output></label>
+            <label>Ukuran<input type="range" id="sizeIn" min="320" max="440" value="384" /><output id="sizeOut">384 px</output></label>
+          </div></div></div>
+          <div class="p-foot"><span id="lastMsg">Belum ada pembersihan.</span><button class="pb" type="button" id="adminBtn">Mode Admin</button></div>
+        </div>
+      </div>
+    </div>
     </div>
   </div>
 </section>
 
-<!-- ================= MASALAH ================= -->
-<section aria-labelledby="h-why" style="padding-top:20px">
+<!-- ===================== 01 ATUR ===================== -->
+<section id="atur" aria-labelledby="h-atur">
   <div class="wrap">
-    <span class="eyebrow">Kenapa Lega</span>
-    <h2 id="h-why">Chrome itu rakus RAM. Lega yang jaga.</h2>
-    <p class="lead">Setiap tab, ekstensi, dan GPU Chrome berjalan sebagai proses sendiri. Lega menunjukkan siapa yang paling boros, lalu melepas memorinya tanpa menutup apa pun.</p>
-    <div class="problem">
-      <div class="stat"><b style="color:var(--blue)">1 tab = 1 proses</b><p>Lega memecah RAM Chrome per jenis: tab, ekstensi, GPU, jaringan.</p></div>
-      <div class="stat"><b style="color:var(--green)">Tab tetap terbuka</b><p>Memori yang jarang dipakai dilepas; tab yang lama tidak dibuka bisa ditidurkan.</p></div>
-      <div class="stat"><b style="color:var(--violet)">±90 MB</b><p>Lega sendiri ringan, di bawah 1% CPU saat diam, dan sembunyi saat game layar penuh.</p></div>
+    <div class="s-head rv"><small>edge · frac · gap · size</small></div>
+    <h2 id="h-atur" class="rv">Tempel di tepi mana saja. <em>Seret saja.</em></h2>
+    <p class="s-lead rv">Atas, bawah, kiri, atau kanan, dan di titik mana pun sepanjang tepi. Atur jarak dari tepi dan ukurannya dalam piksel. Area di sekitar widget tetap bisa diklik.</p>
+    <div class="dock">
+      <div class="mon rv">
+        <div class="hand-note" aria-hidden="true">seret widgetnya!<svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 4 C 10 20, 24 32, 44 34 M44 34 L 36 28 M44 34 L 36 39"/></svg></div>
+        <div class="screen" id="screen">
+          <div class="wnd w1" aria-hidden="true"><i></i><i></i><i></i></div><div class="wnd w2" aria-hidden="true"><i></i><i></i></div>
+          <span class="zone z-top"></span><span class="zone z-bottom"></span><span class="zone z-left"></span><span class="zone z-right"></span>
+          <div class="mini" id="mini" role="button" tabindex="0" aria-label="Widget Lega mini. Seret ke tepi layar, atau tekan Enter untuk sematkan.">
+            <div class="mp"><span class="ring"></span><span style="color:#f59e0b">79%</span><span class="sep"></span><span class="gb">Chrome 1.79 GB</span></div>
+            <div class="mo"><b>79%</b><i class="am"></i><i class="s1"></i><i class="s2"></i><i class="s3"></i><em></em></div>
+          </div>
+        </div>
+      </div>
+      <div class="ctl rv" style="--d:1">
+        <div>
+          <h3>Tepi layar</h3>
+          <div class="seg" role="group" aria-label="Tepi layar" id="seg"><span class="thumb"></span>
+            <button type="button" data-edge="top" aria-pressed="true">Atas</button><button type="button" data-edge="bottom" aria-pressed="false">Bawah</button><button type="button" data-edge="left" aria-pressed="false">Kiri</button><button type="button" data-edge="right" aria-pressed="false">Kanan</button>
+          </div>
+        </div>
+        <label class="range"><span>Jarak ke tepi</span><output id="dGapOut">8 px</output><input type="range" id="dGap" min="0" max="48" value="8" /><small>0 px berarti menempel di tepi, seperti notch.</small></label>
+        <label class="range"><span>Ukuran panel</span><output id="dSizeOut">340 px</output><input type="range" id="dSize" min="230" max="480" value="340" /></label>
+        <label class="chk"><input type="checkbox" id="dPin" /> Sematkan (panel tetap terbuka)</label>
+        <div class="cfg" id="cfg" aria-live="polite"></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ================= FITUR ================= -->
-<section id="fitur" aria-labelledby="h-feat">
+<!-- ===================== 02 FITUR ===================== -->
+<section id="fitur" aria-labelledby="h-fitur" style="padding-top:20px">
   <div class="wrap">
-    <span class="eyebrow">Fitur</span>
-    <h2 id="h-feat">Semua yang bikin PC terasa lega</h2>
-    <p class="lead">Semua fitur gratis. Bahasa Indonesia &amp; English, tema gelap &amp; terang.</p>
-    <div class="features">
-      <article class="f wide">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="6" rx="3"/><path d="M4 14h16M4 19h10"/></svg></div>
-        <h3>Widget pulau di tepi mana saja</h3>
-        <p>Kapsul kecil di tepi atas, bawah, kiri, atau kanan layar. Sorot atau klik untuk membuka panel dengan animasi mulus. Sematkan, seret ke tepi lain, atur jarak dari tepi (0–48 px) dan ukurannya (230–480 px). Area di sekitarnya tetap bisa diklik.</p>
-      </article>
-      <article class="f">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
-        <h3>Bersihkan RAM Chrome</h3>
-        <p>Satu klik untuk semua proses Chrome, atau otomatis saat RAM melewati batas. Bisa juga semua aplikasi dan cache standby Windows.</p>
-      </article>
-      <article class="f">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
-        <h3>Tidurkan tab</h3>
-        <p>Dengan ekstensi Lega Tabs: lihat tab yang lama tidak dibuka, tidurkan satu per satu, sekaligus, atau otomatis. RAM-nya benar-benar dilepas.</p>
-      </article>
-      <article class="f">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M16 11h.01M18 13.5h.01"/></svg></div>
-        <h3>Mode Game</h3>
-        <p>Jeda aplikasi latar, bersihkan RAM, power plan High Performance. Otomatis saat game layar penuh, pulih saat game ditutup.</p>
-      </article>
-      <article class="f">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
-        <h3>Monitor sistem</h3>
-        <p>CPU, GPU, disk, jaringan, suhu, baterai, dan indikator saat mikrofon atau kamera sedang dipakai.</p>
-      </article>
-      <article class="f">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v3l2 2"/></svg></div>
-        <h3>Kenapa PC lemot?</h3>
-        <p>Menandai proses yang membebani CPU, aplikasi yang RAM-nya naik terus (kebocoran memori), dan memberi peringatan sebelum RAM penuh.</p>
-      </article>
-      <article class="f">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="1.5"/><path d="M7 7v10M11 7v10M15 7v10M5 17v3M19 17v3"/></svg></div>
-        <h3>Saran upgrade RAM</h3>
-        <p>Riwayat 7 hari dan isi slot RAM (tipe, kecepatan, slot kosong). Lega memberi tahu apakah RAM memang perlu ditambah.</p>
-      </article>
-      <article class="f">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></div>
-        <h3>Pembersih disk &amp; startup</h3>
-        <p>File Temp lama, cache browser, laporan crash, Recycle Bin. Matikan aplikasi startup seperti di Task Manager, tanpa menghapus apa pun.</p>
-      </article>
-      <article class="f full">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></div>
-        <h3>Shortcut, tray, timer, media</h3>
-        <p>Berjalan di tray tanpa memenuhi taskbar. Timer fokus dengan hitung mundur di kapsul, tombol putar/jeda/lagu berikutnya, dan notifikasi Windows.</p>
-        <div class="keys"><kbd>Ctrl+Alt+M</kbd> bersihkan <kbd>Ctrl+Alt+N</kbd> panel <kbd>Ctrl+Alt+G</kbd> Mode Game <kbd>Ctrl+Alt+H</kbd> sembunyikan</div>
-      </article>
+    <div class="s-head rv"><small>8 halaman dasbor</small></div>
+    <h2 id="h-fitur" class="rv">Chrome rakus RAM. <em>Lega yang jaga.</em></h2>
+    <p class="s-lead rv">Setiap tab, ekstensi, dan GPU Chrome berjalan sebagai proses sendiri. Lega menunjukkan siapa yang paling boros, lalu melepas memorinya tanpa menutup apa pun.</p>
+    <div class="feat">
+      <ol class="flist rv" id="flist">
+        <li class="fi" data-img="0"><button type="button" aria-expanded="false"><span class="n">01</span><span class="t">Bersihkan RAM Chrome</span><svg aria-hidden="true"><use href="#i-chev"/></svg><span class="bar"></span></button>
+          <div class="d"><div><p>RAM Chrome dipecah per jenis proses: tab, ekstensi, GPU, browser utama. Satu klik melepas memori yang jarang dipakai tanpa menutup tab, atau otomatis saat RAM melewati batas.</p></div></div></li>
+        <li class="fi" data-img="1"><button type="button" aria-expanded="false"><span class="n">02</span><span class="t">Tidurkan tab yang lama tidak dibuka</span><svg aria-hidden="true"><use href="#i-chev"/></svg><span class="bar"></span></button>
+          <div class="d"><div><p>Dengan ekstensi Lega Tabs: lihat tab yang lama tidak dibuka, tidurkan satu per satu, sekaligus, atau otomatis. RAM-nya benar-benar dilepas, tab tetap ada di bilah tab.</p></div></div></li>
+        <li class="fi" data-img="2"><button type="button" aria-expanded="false"><span class="n">03</span><span class="t">Mode Game</span><svg aria-hidden="true"><use href="#i-chev"/></svg><span class="bar"></span></button>
+          <div class="d"><div><p>Jeda aplikasi latar, bersihkan RAM, dan pindah ke power plan High Performance. Otomatis saat game layar penuh, pulih sendiri saat game ditutup. Proses penting Windows tidak pernah disentuh.</p></div></div></li>
+        <li class="fi" data-img="3"><button type="button" aria-expanded="false"><span class="n">04</span><span class="t">Monitor sistem &amp; saran upgrade RAM</span><svg aria-hidden="true"><use href="#i-chev"/></svg><span class="bar"></span></button>
+          <div class="d"><div><p>CPU, GPU, disk, jaringan, suhu, baterai, dan tanda saat mikrofon atau kamera dipakai. Riwayat 7 hari dan isi slot RAM menjawab satu pertanyaan: perlu tambah RAM atau tidak.</p></div></div></li>
+        <li class="fi" data-img="4"><button type="button" aria-expanded="false"><span class="n">05</span><span class="t">Pembersih disk &amp; startup</span><svg aria-hidden="true"><use href="#i-chev"/></svg><span class="bar"></span></button>
+          <div class="d"><div><p>File Temp lama, cache browser, laporan crash, Recycle Bin. Matikan aplikasi startup seperti di Task Manager, tanpa menghapus apa pun.</p></div></div></li>
+        <li class="fi" data-img="5"><button type="button" aria-expanded="false"><span class="n">06</span><span class="t">Dua bahasa, dua tema</span><svg aria-hidden="true"><use href="#i-chev"/></svg><span class="bar"></span></button>
+          <div class="d"><div><p>Bahasa Indonesia dan English, tema gelap dan terang. Notifikasi Windows, update otomatis, dan sembunyi sendiri saat ada game atau video layar penuh.</p></div></div></li>
+        <li class="fi" data-img="6"><button type="button" aria-expanded="false"><span class="n">07</span><span class="t">Panel di ujung kursor</span><svg aria-hidden="true"><use href="#i-chev"/></svg><span class="bar"></span></button>
+          <div class="d"><div><p>Semua tombol penting ada di panel widget: bersihkan, Mode Game, tidurkan tab, timer fokus dengan hitung mundur di kapsul, dan kontrol media.</p></div></div></li>
+      </ol>
+      <div class="viewer rv" style="--d:1">
+        <button class="frame" type="button" id="frame" aria-label="Perbesar screenshot">
+          <img src="images/dash-memory.png?v=1.0.1" alt="Dasbor Lega, halaman Memori" width="1120" height="791" />
+          <img src="images/dash-tabs.png?v=1.0.1" alt="Dasbor Lega, halaman Tab Chrome" loading="lazy" />
+          <img src="images/dash-game.png?v=1.0.1" alt="Dasbor Lega, halaman Mode Game" loading="lazy" />
+          <img src="images/dash-system.png?v=1.0.1" alt="Dasbor Lega, halaman Sistem" loading="lazy" />
+          <img src="images/dash-disk.png?v=1.0.1" alt="Dasbor Lega, halaman Disk" loading="lazy" />
+          <img src="images/dash-light-en.png?v=1.0.1" alt="Dasbor Lega tema terang, bahasa Inggris" loading="lazy" />
+          <img src="images/panel.png?v=1.0.1" class="contain" alt="Panel widget Lega" loading="lazy" />
+        </button>
+        <p class="frame-cap"><span id="capL">Memori</span><span id="capR">1 / 7</span></p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ================= TAMPILAN ================= -->
-<section id="tampilan" aria-labelledby="h-shots">
+<!-- ===================== 03 SHORTCUT ===================== -->
+<section id="shortcut" aria-labelledby="h-key" style="padding-top:20px">
   <div class="wrap">
-    <span class="eyebrow">Tampilan</span>
-    <h2 id="h-shots">Satu pulau, delapan halaman</h2>
-    <div class="tabs" role="tablist" aria-label="Pilih tampilan">
-      <button class="tab" role="tab" aria-selected="true" data-src="images/dash-memory.png" data-cap="Memori · RAM Chrome dipecah per jenis proses">Memori</button>
-      <button class="tab" role="tab" aria-selected="false" data-src="images/dash-system.png" data-cap="Sistem · CPU, GPU, disk, jaringan, slot RAM & saran upgrade">Sistem</button>
-      <button class="tab" role="tab" aria-selected="false" data-src="images/dash-tabs.png" data-cap="Tab Chrome · tidurkan tab yang lama tidak dibuka">Tab Chrome</button>
-      <button class="tab" role="tab" aria-selected="false" data-src="images/dash-game.png" data-cap="Mode Game · pilih aplikasi latar yang dijeda">Mode Game</button>
-      <button class="tab" role="tab" aria-selected="false" data-src="images/dash-light-en.png" data-cap="Tema terang · English">Tema terang</button>
-    </div>
-    <button class="shot" id="main-shot" type="button" aria-label="Perbesar gambar"><img id="main-img" src="images/dash-memory.png" alt="Dasbor Lega" loading="lazy" width="1104" height="783" /></button>
-    <p class="cap" id="main-cap">Memori · RAM Chrome dipecah per jenis proses</p>
-    <div class="minis">
-      <button class="shot" type="button" data-full="images/panel.png" aria-label="Perbesar: panel widget"><img src="images/panel.png" alt="Panel widget Lega" loading="lazy" /></button>
-      <button class="shot" type="button" data-full="images/dash-disk.png" aria-label="Perbesar: pembersih disk"><img src="images/dash-disk.png" alt="Pembersih disk" loading="lazy" /></button>
-      <button class="shot" type="button" data-full="images/dash-settings.png" aria-label="Perbesar: pengaturan"><img src="images/dash-settings.png" alt="Pengaturan Lega" loading="lazy" /></button>
+    <div class="s-head rv"><small>coba tekan sekarang</small></div>
+    <h2 id="h-key" class="rv">Empat tombol, <em>tanpa membuka apa pun.</em></h2>
+    <p class="s-lead rv">Shortcut-nya berlaku di seluruh Windows. Di halaman ini juga: tekan kombinasinya, atau klik kartunya. Kalau Lega sudah terpasang, Lega asli yang menjawab.</p>
+    <div class="keys rv">
+      <button class="key" type="button" data-k="m"><span class="combo"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>M</kbd></span><span><b>Bersihkan RAM</b><p>Langsung melepas memori Chrome.</p></span></button>
+      <button class="key" type="button" data-k="n"><span class="combo"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>N</kbd></span><span><b>Buka panel</b><p>Panel muncul dan tersemat.</p></span></button>
+      <button class="key" type="button" data-k="g"><span class="combo"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>G</kbd></span><span><b>Mode Game</b><p>Nyalakan atau matikan.</p></span></button>
+      <button class="key" type="button" data-k="h"><span class="combo"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>H</kbd></span><span><b>Sembunyikan</b><p>Widget hilang, tekan lagi untuk kembali.</p></span></button>
     </div>
   </div>
 </section>
 
-<!-- ================= CARA PASANG ================= -->
-<section id="cara" aria-labelledby="h-how">
+<!-- ===================== 04 PASANG ===================== -->
+<section id="pasang" aria-labelledby="h-pasang" style="padding-top:20px">
   <div class="wrap">
-    <span class="eyebrow">Cara pasang</span>
-    <h2 id="h-how">Tiga langkah, tanpa hak Admin</h2>
-    <div class="steps">
-      <div class="step"><h3>Unduh Lega-Setup.exe</h3><p>Ukurannya sekitar 4 MB. Mau tanpa instalasi? Pakai Lega-Portable.exe.</p></div>
-      <div class="step"><h3>Next, Install, Finish</h3><p>Kalau muncul "Windows protected your PC", klik <b>More info → Run anyway</b>. Aplikasi belum ditandatangani sertifikat berbayar.</p></div>
-      <div class="step"><h3>Sorot pulau di tepi atas</h3><p>Lega langsung berjalan. Ikonnya ada di tray dekat jam; pasang ekstensi Lega Tabs dari halaman Tab Chrome.</p></div>
+    <div class="s-head rv"><small>±1 menit</small></div>
+    <h2 id="h-pasang" class="rv">Pasang tanpa hak Admin.</h2>
+    <div class="specs">
+      <div class="rv">
+        <ol class="steps">
+          <li><div><b>Unduh Lega-Setup.exe</b><p>Mau tanpa instalasi? Pakai Lega-Portable.exe.</p></div></li>
+          <li><div><b>Next, Install, Finish</b><p>Kalau muncul "Windows protected your PC", klik <b style="display:inline;font:inherit;font-weight:700">More info → Run anyway</b>. Aplikasi belum ditandatangani sertifikat berbayar.</p></div></li>
+          <li><div><b>Sorot kapsul di tepi atas</b><p>Lega langsung berjalan, ikonnya di tray dekat jam. Ekstensi Lega Tabs bisa dipasang dari halaman Tab Chrome.</p></div></li>
+        </ol>
+        <div class="files">
+          <a class="file dl" href="https://github.com/Najib97/Lega-Download/releases/latest/download/Lega-Setup.exe"><span><b>Lega-Setup.exe</b><br><span>Installer, update otomatis</span></span><small data-size="Lega-Setup.exe">4,0 MB</small><svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+          <a class="file dl" href="https://github.com/Najib97/Lega-Download/releases/latest/download/Lega-Portable.exe"><span><b>Lega-Portable.exe</b><br><span>Satu file, tanpa instalasi</span></span><small data-size="Lega-Portable.exe">4,8 MB</small><svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+          <a class="file dl" href="https://github.com/Najib97/Lega-Download/releases/latest/download/Lega-Tabs-extension.zip"><span><b>Lega-Tabs-extension.zip</b><br><span>Ekstensi untuk Chrome, Edge, Brave</span></span><small data-size="Lega-Tabs-extension.zip">7 KB</small><svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+        </div>
+      </div>
+      <dl class="rv" style="--d:1">
+        <div class="spec"><dt>Versi</dt><dd><span data-ver>1.0.1</span> <span class="mono" style="color:var(--muted);font-size:13px" data-date></span></dd></div>
+        <div class="spec"><dt>Sistem</dt><dd>Windows 10 &amp; 11, 64-bit</dd></div>
+        <div class="spec"><dt>Hak Admin</dt><dd>Tidak perlu (opsional untuk cache standby)</dd></div>
+        <div class="spec"><dt>Pemakaian Lega</dt><dd>±90 MB RAM, di bawah 1% CPU saat diam</dd></div>
+        <div class="spec"><dt>Browser</dt><dd>Chrome, Edge, Brave, Opera, Vivaldi</dd></div>
+        <div class="spec"><dt>Bahasa</dt><dd>Indonesia, English</dd></div>
+        <div class="spec"><dt>Harga</dt><dd>Gratis. Tanpa iklan, tanpa akun.</dd></div>
+        <div class="spec"><dt>Data</dt><dd>Tidak ada yang dikirim, selain cek versi di GitHub</dd></div>
+        <div class="spec"><dt>Dibuat dengan</dt><dd>Rust &amp; egui</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<!-- ================= FAQ ================= -->
-<section id="faq" aria-labelledby="h-faq">
+<!-- ===================== 05 FAQ ===================== -->
+<section id="faq" aria-labelledby="h-faq" style="padding-top:20px">
   <div class="wrap">
-    <span class="eyebrow">FAQ</span>
-    <h2 id="h-faq">Pertanyaan yang sering muncul</h2>
-    <div class="faq">
-      <details><summary>Apakah tab Chrome saya ditutup?</summary><p>Tidak. Lega hanya melepas memori yang jarang dipakai dari RAM. Tab yang dibuka lagi akan memuat ulang sebagian memorinya (sesaat lebih lambat). Fitur "tidurkan tab" juga tidak menutup tab; tab tetap di bilah tab dan dimuat ulang saat diklik.</p></details>
-      <details><summary>Kenapa RAM naik lagi setelah dibersihkan?</summary><p>Itu normal: membersihkan RAM bersifat sementara karena aplikasi memuat ulang yang dibutuhkan. Penghematan paling besar dan permanen datang dari menidurkan tab yang tidak dipakai (ekstensi Lega Tabs) atau mengaktifkan Memory Saver di Chrome. Keduanya ada di Lega.</p></details>
-      <details><summary>Apakah Lega aman?</summary><p>Lega memakai API resmi Windows (EmptyWorkingSet dan NtSetSystemInformation). Proses penting Windows tidak pernah dijeda oleh Mode Game, pembersih disk tidak mengikuti symlink/junction, dan startup hanya dinonaktifkan (tidak dihapus), sama seperti Task Manager.</p></details>
-      <details><summary>Apakah ada data yang dikirim ke internet?</summary><p>Tidak, selain pengecekan versi di GitHub. Ekstensi Lega Tabs hanya membaca judul, alamat, dan status tab, tidak pernah isi halaman, dan datanya hanya dikirim ke Lega di PC Anda.</p></details>
-      <details><summary>Widget-nya menghalangi game atau video?</summary><p>Tidak. Lega otomatis bersembunyi saat ada game atau video layar penuh, dan bisa disembunyikan kapan saja dengan Ctrl+Alt+H. Area di sekitar pulau tetap bisa diklik.</p></details>
-      <details><summary>Bisa untuk Edge atau Brave?</summary><p>Bisa. Aktifkan "Ikutkan Edge, Brave, Opera, Vivaldi" di pengaturan. Ekstensi Lega Tabs juga bisa dipasang di Edge dan Brave.</p></details>
+    <div class="s-head rv"><small>6 pertanyaan</small></div>
+    <h2 id="h-faq" class="rv">Yang sering ditanyakan.</h2>
+    <div class="faq rv">
+      <details><summary>Apakah tab Chrome saya ditutup?<i></i></summary><p>Tidak. Lega hanya melepas memori yang jarang dipakai dari RAM. Tab yang dibuka lagi memuat ulang sebagian memorinya, jadi sesaat lebih lambat. Fitur "tidurkan tab" juga tidak menutup tab: tab tetap di bilah tab dan dimuat ulang saat diklik.</p></details>
+      <details><summary>Kenapa RAM naik lagi setelah dibersihkan?<i></i></summary><p>Normal. Membersihkan RAM bersifat sementara karena aplikasi memuat ulang yang dibutuhkan. Penghematan paling besar dan permanen datang dari menidurkan tab yang tidak dipakai (ekstensi Lega Tabs) atau Memory Saver di Chrome. Keduanya ada di Lega.</p></details>
+      <details><summary>Apakah Lega aman?<i></i></summary><p>Lega memakai API resmi Windows (EmptyWorkingSet dan NtSetSystemInformation). Proses penting Windows tidak pernah dijeda Mode Game, pembersih disk tidak mengikuti symlink atau junction, dan startup hanya dinonaktifkan, sama seperti Task Manager.</p></details>
+      <details><summary>Ada data yang dikirim ke internet?<i></i></summary><p>Tidak, selain pengecekan versi di GitHub. Ekstensi Lega Tabs hanya membaca judul, alamat, dan status tab, tidak pernah isi halaman, dan datanya hanya dikirim ke Lega di PC Anda.</p></details>
+      <details><summary>Widget-nya menghalangi game atau video?<i></i></summary><p>Tidak. Lega bersembunyi sendiri saat ada game atau video layar penuh, dan bisa disembunyikan kapan saja dengan Ctrl+Alt+H.</p></details>
+      <details><summary>Bisa untuk Edge atau Brave?<i></i></summary><p>Bisa. Aktifkan "Ikutkan Edge, Brave, Opera, Vivaldi" di pengaturan. Ekstensi Lega Tabs juga bisa dipasang di Edge dan Brave.</p></details>
     </div>
   </div>
 </section>
 
-<!-- ================= FINAL ================= -->
-<section class="final" aria-labelledby="h-final" style="padding-top:40px">
+<!-- ===================== FINAL ===================== -->
+<section class="final" id="final" aria-labelledby="h-final">
   <div class="wrap">
-    <div class="box">
-      <span class="eyebrow">Gratis · Windows 10 &amp; 11</span>
-      <h2 id="h-final">Bikin PC lega lagi, sekarang.</h2>
-      <p class="lead" style="margin:0 auto">Pasang dalam satu menit. Tanpa iklan, tanpa akun.</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="https://github.com/Najib97/Lega-Download/releases/latest/download/Lega-Setup.exe">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
-          Download Lega
-        </a>
-        <a class="btn btn-ghost" href="https://github.com/Najib97/Lega-Download/releases">Catatan rilis</a>
+    <div class="box rv">
+      <div>
+        <h2 id="h-final">Bikin PC lega lagi, sekarang.</h2>
+        <div class="cta">
+          <a class="btn btn-acc dl" href="https://github.com/Najib97/Lega-Download/releases/latest/download/Lega-Setup.exe"><svg aria-hidden="true"><use href="#i-dl"/></svg>Download Lega <small data-ver-v>v1.0.1</small></a>
+          <a class="btn btn-line" href="https://github.com/Najib97/Lega-Download/releases">Catatan rilis <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="meter" aria-hidden="true">
+        <span><span>RAM</span><span>sebelum → sesudah</span></span>
+        <div class="tr"><b></b></div>
+        <span><span>Chrome 33 proses</span><span>tab tetap terbuka</span></span>
       </div>
     </div>
   </div>
@@ -382,41 +707,294 @@ footer a:hover { color: var(--text); }
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Berkah Tech · Lega</span>
-    <span><a href="https://github.com/Najib97/Lega-Download">GitHub</a> · <a href="https://github.com/Najib97/Lega-Download/issues">Laporkan masalah</a> · Dibuat dengan Rust &amp; egui</span>
+    <span>© 2026 <a href="https://najib97.github.io/">NaJiB.</a> · Berkah Tech · Lega</span>
+    <span><a href="https://github.com/Najib97/Lega-Download">GitHub</a> · <a href="https://github.com/Najib97/Lega-Download/issues">Laporkan masalah</a></span>
   </div>
 </footer>
 
-<dialog id="lb" aria-label="Gambar diperbesar">
-  <form method="dialog"><button aria-label="Tutup">×</button></form>
-  <img id="lb-img" alt="" />
-</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"><svg aria-hidden="true"><use href="#i-chk"/></svg><span id="toastTxt"></span></div>
+<dialog id="lb" aria-label="Gambar diperbesar"><form method="dialog"><button aria-label="Tutup">×</button></form><img id="lbImg" alt="" /></dialog>
 
 <script>
-// Demo pulau: sorot/klik untuk membuka; berganti sendiri bila tidak disentuh
 (() => {
-  const el = document.getElementById('island');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let touched = false;
-  const set = (open) => { el.classList.toggle('open', open); el.setAttribute('aria-expanded', open); };
-  el.addEventListener('mouseenter', () => { touched = true; set(true); });
-  el.addEventListener('mouseleave', () => set(false));
-  el.addEventListener('click', () => { touched = true; set(!el.classList.contains('open')); });
-  if (!reduce) setInterval(() => { if (!touched) set(!el.classList.contains('open')); }, 3200);
-})();
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePtr = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-// Galeri: tab pilihan + lightbox
-(() => {
-  const img = document.getElementById('main-img'), cap = document.getElementById('main-cap');
-  document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-selected', x === t));
-    img.src = t.dataset.src; cap.textContent = t.dataset.cap; img.alt = t.dataset.cap;
-  }));
-  const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img');
-  const open = (src, alt) => { lbImg.src = src; lbImg.alt = alt || ''; lb.showModal(); };
-  document.getElementById('main-shot').addEventListener('click', () => open(img.src, img.alt));
-  document.querySelectorAll('.minis .shot').forEach((b) => b.addEventListener('click', () => open(b.dataset.full, b.querySelector('img').alt)));
-  lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+/* ---------- tema, nav, progres ---------- */
+$('#theme').addEventListener('click', () => {
+  const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  const go = () => { document.documentElement.dataset.theme = t; $('meta[name="theme-color"]').content = t === 'dark' ? '#0b1120' : '#f1f5f9'; };
+  document.startViewTransition && !reduce ? document.startViewTransition(go) : go();
+  try { localStorage.setItem('theme', t); } catch (e) {}
+});
+const nav = $('#nav'), prog = $('.progress'); let tick = false;
+addEventListener('scroll', () => { if (tick) return; tick = true; requestAnimationFrame(() => {
+  const h = document.documentElement.scrollHeight - innerHeight; prog.style.setProperty('--p', h > 0 ? Math.min(1, scrollY / h) : 0);
+  nav.classList.toggle('scrolled', scrollY > 8); tick = false; }); }, { passive: true });
+
+/* ---------- reveal ---------- */
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+$$('.rv, .final').forEach((el) => io.observe(el));
+
+/* ---------- toast (kapsul kecil di atas) ---------- */
+let toastT; const toast = (txt) => { $('#toastTxt').textContent = txt; const t = $('#toast'); t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2400); };
+
+/* =====================================================================
+   SIMULASI WIDGET (angka contoh, bukan PC pengunjung)
+   ===================================================================== */
+const TOTAL = 31.68;
+const INIT = { other: 23.31, tab: 1.234, main: .281, ext: .220, gpu: .055, nTab: 18, procs: 33 };
+let S = { ...INIT };
+const live = { cpu: 43, gpu: 2, disk: 0, down: 671, up: 39 };
+const hist = Array.from({ length: 40 }, (_, i) => 77 + Math.sin(i / 4) * 1.6 + Math.random());
+const gb = (v) => v >= 1 ? v.toFixed(2) + ' GB' : Math.round(v * 1024) + ' MB';
+const chromeSum = (s) => s.tab + s.main + s.ext + s.gpu;
+const used = (s) => s.other + chromeSum(s);
+const pctOf = (s) => used(s) / TOTAL * 100;
+const color = (p) => p >= 90 ? '#f87171' : p >= 75 ? '#f59e0b' : '#22c55e';
+const isl = $('#isl');
+
+function render() {
+  const p = pctOf(S), c = color(p);
+  isl.style.setProperty('--rp', p.toFixed(1)); isl.style.setProperty('--rc', c);
+  $$('[data-b="pct"]').forEach((e) => e.textContent = Math.round(p) + '%');
+  $('[data-b="used"]').textContent = used(S).toFixed(2) + ' GB / ' + TOTAL.toFixed(2) + ' GB';
+  $('[data-b="chrome"]').textContent = chromeSum(S).toFixed(2) + ' GB · ' + S.procs + ' proses';
+  const mx = Math.max(S.tab, S.main, S.ext, S.gpu, .3);
+  [['tab', S.tab, S.nTab], ['main', S.main, 1], ['ext', S.ext, 7], ['gpuk', S.gpu, 1]].forEach(([k, v, n]) => { $(`[data-b="${k}"]`).innerHTML = gb(v) + ' <small>· ' + n + '×</small>'; });
+  [['tab', S.tab], ['main', S.main], ['ext', S.ext], ['gpu', S.gpu]].forEach(([k, v]) => $(`[data-w="${k}"]`).style.setProperty('--w', (v / mx * 100).toFixed(1) + '%'));
+  $('#cleanSub').textContent = busy ? 'Membersihkan…' : 'Trim ' + S.procs + ' proses · tab tetap terbuka';
+  renderPill();
+}
+let busy = false;
+function tween(to, ms = 1000) {
+  const from = { ...S }, t0 = performance.now();
+  return new Promise((res) => { const step = (now) => {
+    const k = reduce ? 1 : Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+    for (const key of ['other', 'tab', 'main', 'ext', 'gpu']) S[key] = from[key] + (to[key] - from[key]) * e;
+    S.nTab = to.nTab; S.procs = to.procs; render();
+    k < 1 ? requestAnimationFrame(step) : res(); }; requestAnimationFrame(step); });
+}
+let lastFreed = 0, lastAt = 0;
+async function doClean(kind = 'chrome') {
+  if (busy) return; busy = true; const btn = $('#cleanBtn'); btn.classList.add('busy'); render();
+  const before = used(S); await new Promise((r) => setTimeout(r, reduce ? 0 : 650));
+  const to = { ...S };
+  if (kind === 'chrome') { to.tab *= .42; to.main *= .55; to.ext *= .5; to.gpu *= .7; }
+  if (kind === 'all') { to.other *= .86; to.tab *= .6; to.main *= .7; to.ext *= .7; }
+  if (kind === 'cache') { to.other *= .93; }
+  if (kind === 'sleep') { to.tab *= .35; to.nTab = Math.max(3, S.nTab - 11); to.procs = Math.max(12, S.procs - 11); }
+  await tween(to, 1100);
+  btn.classList.remove('busy'); busy = false;
+  lastFreed = before - used(S); lastAt = Date.now(); render();
+  const m = $('#lastMsg'); m.classList.add('fresh'); setTimeout(() => m.classList.remove('fresh'), 1600); updLast();
+  pillFlash(kind === 'sleep' ? '11 tab ditidurkan' : gb(lastFreed) + ' dilepas', kind === 'sleep' ? 'moon' : 'chk');
+  return lastFreed;
+}
+function updLast() { if (!lastAt) return; const s = Math.round((Date.now() - lastAt) / 1000);
+  $('#lastMsg').textContent = 'Terakhir: ' + gb(lastFreed) + ' dilepas · ' + (s < 10 ? 'baru saja' : s < 60 ? s + ' dtk lalu' : Math.round(s / 60) + ' mnt lalu'); }
+function reset() { S = { ...INIT }; }
+
+/* kapsul: konten berganti sesuai aktivitas (live activity) */
+let flash = null, game = false, pomoEnd = 0, playing = false;
+const icon = (n, cls = '') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+let lastPill = '';
+function renderPill() {
+  const p = Math.round(pctOf(S)); let h;
+  if (flash) h = icon(flash.ic, 'ic-green') + `<span>${flash.txt}</span>`;
+  else if (pomoEnd) { const r = Math.max(0, Math.round((pomoEnd - Date.now()) / 1000)); h = icon('timer', 'ic-green') + `<span style="font-variant-numeric:tabular-nums">${String(Math.floor(r / 60)).padStart(2, '0')}:${String(r % 60).padStart(2, '0')}</span><span class="u">fokus</span><span class="sep"></span><span class="ring"></span><span class="pct">${p}%</span>`; }
+  else if (game) h = icon('game', 'ic-green') + `<span style="color:#4ade80">Mode Game</span><span class="sep"></span><span class="ring"></span><span class="pct">${p}%</span>`;
+  else h = `<span class="ring"></span><span class="pct">${p}%</span><span class="u">RAM</span><span class="sep"></span>${icon('globe', 'ic-blue')}<span>Chrome ${chromeSum(S).toFixed(2)} GB</span>`;
+  const key = h.replace(/\d/g, '');
+  const body = $('#pillBody');
+  if (key !== lastPill) { const n = body.cloneNode(false); n.innerHTML = h; body.replaceWith(n); lastPill = key; }
+  else body.innerHTML = h;
+  const w = $('#pillBody').scrollWidth + 36; isl.style.setProperty('--pw', w + 'px');
+}
+function pillFlash(txt, ic = 'chk') { flash = { txt, ic }; renderPill(); clearTimeout(pillFlash.t); pillFlash.t = setTimeout(() => { flash = null; renderPill(); }, 2600); }
+
+/* buka/tutup, sematkan */
+let pinned = true, closeT;
+const setOpen = (o) => { isl.classList.toggle('open', o); $('#pill').setAttribute('aria-expanded', o); };
+isl.addEventListener('mouseenter', () => { clearTimeout(closeT); if (finePtr) setOpen(true); });
+isl.addEventListener('mouseleave', () => { if (!pinned) closeT = setTimeout(() => setOpen(false), 320); });
+$('#pill').addEventListener('click', () => setOpen(true));
+$('#pinBtn').addEventListener('click', (e) => { pinned = !pinned; e.currentTarget.classList.toggle('on', pinned); e.currentTarget.setAttribute('aria-pressed', pinned); });
+$('#closeBtn').addEventListener('click', () => { pinned = false; $('#pinBtn').classList.remove('on'); $('#pinBtn').setAttribute('aria-pressed', 'false'); setOpen(false); });
+isl.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setOpen(false); $('#pill').focus(); } });
+
+/* tombol panel */
+$('#cleanBtn').addEventListener('click', () => doClean('chrome'));
+$('#allBtn').addEventListener('click', () => doClean('all'));
+$('#cacheBtn').addEventListener('click', () => doClean('cache'));
+$('#sleepBtn').addEventListener('click', () => { if (S.nTab <= 3) { reset(); render(); pillFlash('Tab dibangunkan lagi', 'globe'); return; } doClean('sleep'); });
+$('#adminBtn').addEventListener('click', (e) => { const b = $('#cacheBtn'); b.disabled = !b.disabled; e.currentTarget.textContent = b.disabled ? 'Mode Admin' : 'Admin aktif'; e.currentTarget.classList.toggle('on', !b.disabled); });
+const setGame = (on) => { game = on; const b = $('#gameBtn'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); if (on) doClean('chrome'); renderPill(); };
+$('#gameBtn').addEventListener('click', () => setGame(!game));
+$('#pomoBtn').addEventListener('click', (e) => { pomoEnd = pomoEnd ? 0 : Date.now() + 25 * 60000; e.currentTarget.classList.toggle('on', !!pomoEnd); e.currentTarget.setAttribute('aria-pressed', !!pomoEnd); tickPomo(); renderPill(); });
+function tickPomo() { if (!pomoEnd) { $('#pomoTxt').textContent = '25′'; return; } const r = Math.max(0, Math.round((pomoEnd - Date.now()) / 1000)); $('#pomoTxt').textContent = Math.floor(r / 60) + ':' + String(r % 60).padStart(2, '0'); }
+const songs = ['Lo-fi beats — Chillhop', 'Hujan di Surabaya — Demo', 'Deep focus — Ambient'];
+let song = 0;
+$('#playBtn').addEventListener('click', () => { playing = !playing; $('#playIco').setAttribute('href', playing ? '#i-pause' : '#i-play'); $('#mediaTxt').textContent = playing ? songs[song] : 'Kontrol media'; });
+$$('[data-media]').forEach((b) => b.addEventListener('click', () => { song = (song + (b.dataset.media === 'next' ? 1 : songs.length - 1)) % songs.length; if (playing) $('#mediaTxt').textContent = songs[song]; }));
+$('#autoSw').addEventListener('click', (e) => { const on = e.currentTarget.getAttribute('aria-checked') !== 'true'; e.currentTarget.setAttribute('aria-checked', on); });
+$('#twBtn').addEventListener('click', (e) => { const o = e.currentTarget.getAttribute('aria-expanded') !== 'true'; e.currentTarget.setAttribute('aria-expanded', o); $('#twBody').classList.toggle('open', o); setTimeout(fitDesk, 420); });
+
+/* Tampilan widget: jarak & ukuran mengatur widget di hero */
+const desk = $('#desk');
+let baseZ = 1;
+function fitDesk() {
+  const free = desk.clientWidth - 24; const size = +$('#sizeIn').value;
+  const z = Math.min(size / 384, free / 384); isl.style.setProperty('--z', z.toFixed(3));
+  const gap = +$('#gapIn').value; isl.style.setProperty('--gap', gap + 'px'); isl.dataset.gap = gap === 0 ? '0' : '';
+  desk.style.setProperty('--dh', Math.ceil(isl.offsetHeight * z + gap + 56) + 'px');
+}
+$('#gapIn').addEventListener('input', (e) => { $('#gapOut').textContent = e.target.value + ' px'; fitDesk(); });
+$('#sizeIn').addEventListener('input', (e) => { $('#sizeOut').textContent = e.target.value + ' px'; fitDesk(); });
+addEventListener('resize', fitDesk);
+
+/* angka live: CPU, GPU, disk, net, sparkline, jam */
+function sparkPath() { const lo = 40, hi = 100; return hist.map((v, i) => (i ? 'L' : 'M') + (i * 96 / (hist.length - 1)).toFixed(1) + ' ' + (34 - (v - lo) / (hi - lo) * 34).toFixed(1)).join(' '); }
+function liveTick() {
+  if (document.hidden) return;
+  const j = (v, a, lo, hi) => Math.max(lo, Math.min(hi, v + (Math.random() - .5) * a));
+  live.cpu = Math.round(j(live.cpu, 14, game ? 20 : 4, game ? 92 : 68)); live.gpu = Math.round(j(live.gpu, 6, game ? 55 : 0, game ? 99 : 18));
+  live.disk = Math.round(j(live.disk, 4, 0, 12)); live.down = Math.round(j(live.down, 300, 20, 2400)); live.up = Math.round(j(live.up, 30, 4, 180));
+  $('[data-b="cpu"]').textContent = live.cpu + '%'; $('[data-b="gpu"]').textContent = live.gpu + '%'; $('[data-b="disk"]').textContent = live.disk + '%';
+  $('[data-b="net"]').textContent = '↓' + live.down + 'K ↑' + live.up + 'K';
+  if (!busy) { S.other = Math.min(INIT.other * 1.02, S.other + .004); render(); }
+  hist.push(pctOf(S)); hist.shift(); $('#spark').setAttribute('d', sparkPath());
+  tickPomo(); updLast();
+  const d = new Date(); $('#deskClock').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+setInterval(liveTick, 1000);
+
+/* intro: kapsul dulu, lalu membuka sendiri */
+render(); liveTick(); fitDesk();
+setTimeout(() => setOpen(true), reduce ? 0 : 1300);
+
+/* =====================================================================
+   01 · WIDGET MINI: seret ke tepi
+   ===================================================================== */
+const W = 960, H = 600, scr = $('#screen'), mini = $('#mini');
+const D = { edge: 'top', frac: .5, gap: 8, size: 340, pin: false, open: false };
+const EDGES = ['top', 'bottom', 'left', 'right'], NAMA = { top: 'atas', bottom: 'bawah', left: 'kiri', right: 'kanan' };
+const vert = () => D.edge === 'left' || D.edge === 'right';
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function dims(open) { if (open) return { w: D.size, h: Math.round(D.size * 1.05) }; return vert() ? { w: 44, h: Math.round(D.size * .55) } : { w: Math.round(D.size * .72), h: 44 }; }
+function rect(open) {
+  const c = dims(false), d = dims(open), g = D.gap; let x, y;
+  if (!vert()) { const cx = c.w / 2 + D.frac * (W - c.w); x = clamp(cx - d.w / 2, 0, W - d.w); y = D.edge === 'top' ? g : H - d.h - g; }
+  else { const cy = c.h / 2 + D.frac * (H - c.h); y = clamp(cy - d.h / 2, 0, H - d.h); x = D.edge === 'left' ? g : W - d.w - g; }
+  return { x, y, w: d.w, h: d.h };
+}
+function radius(open) {
+  const r = (22 / W * 100).toFixed(2) + 'cqw', z = '0';
+  if (D.gap > 1) return r;
+  return { top: `${z} ${z} ${r} ${r}`, bottom: `${r} ${r} ${z} ${z}`, left: `${z} ${r} ${r} ${z}`, right: `${r} ${z} ${z} ${r}` }[D.edge];
+}
+function place() {
+  const open = D.pin || D.open, r = rect(open);
+  Object.assign(mini.style, { left: r.x / W * 100 + '%', top: r.y / H * 100 + '%', width: r.w / W * 100 + '%', height: r.h / H * 100 + '%', borderRadius: radius(open) });
+  mini.classList.toggle('open', open); mini.classList.toggle('v', vert() && !open);
+  $$('#seg button').forEach((b, i) => { const on = b.dataset.edge === D.edge; b.setAttribute('aria-pressed', on); if (on) $('#seg').style.setProperty('--i', i); });
+  writeCfg();
+}
+let prevCfg = {};
+function writeCfg() {
+  const v = { edge: D.edge, frac: D.frac.toFixed(2), gap: D.gap, size: D.size, pin: D.pin ? 1 : 0 };
+  $('#cfg').innerHTML = '<span style="opacity:.6">; %APPDATA%\\Lega\\settings.ini</span>\n' + Object.entries(v).map(([k, x]) => `<span class="k">${k}</span>=<b class="${prevCfg[k] !== undefined && prevCfg[k] !== x ? 'flash' : ''}">${x}</b>`).join('\n');
+  prevCfg = v;
+}
+$$('#seg button').forEach((b) => b.addEventListener('click', () => { D.edge = b.dataset.edge; place(); }));
+$('#dGap').addEventListener('input', (e) => { D.gap = +e.target.value; $('#dGapOut').textContent = D.gap + ' px'; place(); });
+$('#dSize').addEventListener('input', (e) => { D.size = +e.target.value; $('#dSizeOut').textContent = D.size + ' px'; place(); });
+$('#dPin').addEventListener('change', (e) => { D.pin = e.target.checked; place(); });
+mini.addEventListener('mouseenter', () => { if (!drag) { D.open = true; place(); } });
+mini.addEventListener('mouseleave', () => { if (!drag) { D.open = false; place(); } });
+mini.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); D.pin = !D.pin; $('#dPin').checked = D.pin; place(); }
+  const map = { ArrowUp: 'top', ArrowDown: 'bottom', ArrowLeft: 'left', ArrowRight: 'right' };
+  if (map[e.key]) { e.preventDefault(); D.edge = map[e.key]; place(); }
+});
+let drag = null;
+const ptIn = (e) => { const b = scr.getBoundingClientRect(); return { x: (e.clientX - b.left) / b.width * W, y: (e.clientY - b.top) / b.height * H }; };
+function nearest(p) { const d = { top: p.y, bottom: H - p.y, left: p.x * 1.25, right: (W - p.x) * 1.25 }; return EDGES.reduce((a, b) => d[a] <= d[b] ? a : b); }
+mini.addEventListener('pointerdown', (e) => { mini.setPointerCapture(e.pointerId); drag = { sx: e.clientX, sy: e.clientY, moved: false }; });
+mini.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 5) return;
+  if (!drag.moved) { drag.moved = true; D.open = false; scr.classList.add('dragging'); mini.classList.remove('open'); }
+  const p = ptIn(e), ed = nearest(p); $$('.zone').forEach((z) => z.classList.toggle('hot', z.classList.contains('z-' + ed)));
+  const c = (ed === 'left' || ed === 'right') ? { w: 44, h: Math.round(D.size * .55) } : { w: Math.round(D.size * .72), h: 44 };
+  mini.classList.toggle('v', ed === 'left' || ed === 'right');
+  Object.assign(mini.style, { left: (clamp(p.x - c.w / 2, 0, W - c.w)) / W * 100 + '%', top: (clamp(p.y - c.h / 2, 0, H - c.h)) / H * 100 + '%', width: c.w / W * 100 + '%', height: c.h / H * 100 + '%', borderRadius: (22 / W * 100).toFixed(2) + 'cqw' });
+});
+const endDrag = (e) => {
+  if (!drag) return; const moved = drag.moved; drag = null; scr.classList.remove('dragging'); $$('.zone').forEach((z) => z.classList.remove('hot'));
+  if (!moved) { if (!finePtr) { D.pin = !D.pin; $('#dPin').checked = D.pin; } place(); return; }
+  const p = ptIn(e); D.edge = nearest(p); const c = dims(false);
+  D.frac = vert() ? clamp((p.y - c.h / 2) / (H - c.h), 0, 1) : clamp((p.x - c.w / 2) / (W - c.w), 0, 1);
+  place();
+};
+mini.addEventListener('pointerup', endDrag); mini.addEventListener('pointercancel', endDrag);
+place();
+/* demo kecil saat pertama terlihat: widget berpindah tepi sendiri */
+const dockIO = new IntersectionObserver((es) => { if (!es[0].isIntersecting || reduce) return; dockIO.disconnect();
+  const seq = ['right', 'bottom', 'left', 'top']; let i = 0, stop = false;
+  scr.addEventListener('pointerdown', () => stop = true, { once: true }); $('.ctl').addEventListener('input', () => stop = true, { once: true }); $('#seg').addEventListener('click', () => stop = true, { once: true });
+  const run = () => { if (stop || i >= seq.length) return; D.edge = seq[i++]; D.frac = .5; place(); setTimeout(run, 1100); };
+  setTimeout(run, 700); }, { threshold: .6 });
+dockIO.observe(scr);
+
+/* =====================================================================
+   02 · FITUR: daftar + screenshot berganti otomatis
+   ===================================================================== */
+const items = $$('.fi'), imgs = $$('#frame img'), caps = ['Memori', 'Tab Chrome', 'Mode Game', 'Sistem', 'Disk', 'Tema terang · English', 'Panel widget'];
+let fIdx = 0, auto = !reduce, fT;
+function showF(i) {
+  fIdx = i; items.forEach((li, k) => { const on = k === i; li.classList.toggle('on', on); li.classList.toggle('run', on && auto); li.querySelector('button').setAttribute('aria-expanded', on); });
+  imgs.forEach((im, k) => im.classList.toggle('on', k === +items[i].dataset.img));
+  $('#capL').textContent = caps[i]; $('#capR').textContent = (i + 1) + ' / ' + items.length;
+  clearTimeout(fT); if (auto) fT = setTimeout(() => showF((i + 1) % items.length), 6000);
+}
+items.forEach((li, k) => li.querySelector('button').addEventListener('click', () => { auto = false; showF(k); }));
+const featIO = new IntersectionObserver((es) => { const vis = es[0].isIntersecting; if (!vis) clearTimeout(fT); else if (auto) showF(fIdx); }, { threshold: .3 });
+featIO.observe($('#flist'));
+showF(0);
+
+/* lightbox */
+const lb = $('#lb'), lbImg = $('#lbImg');
+$('#frame').addEventListener('click', () => { const im = imgs[+items[fIdx].dataset.img]; lbImg.src = im.src; lbImg.alt = im.alt; lb.showModal(); });
+lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+
+/* =====================================================================
+   03 · SHORTCUT: tombol sungguhan di halaman ini
+   ===================================================================== */
+let hidden = false;
+async function act(k) {
+  const card = $(`.key[data-k="${k}"]`); card.classList.add('down'); setTimeout(() => card.classList.remove('down'), 260);
+  if (k === 'm') { const f = await doClean('chrome'); toast('Ctrl+Alt+M · Chrome dibersihkan, ' + gb(f) + ' dilepas'); }
+  if (k === 'n') { pinned = true; $('#pinBtn').classList.add('on'); setOpen(true); toast('Ctrl+Alt+N · Panel dibuka dan disematkan'); }
+  if (k === 'g') { setGame(!game); toast('Ctrl+Alt+G · Mode Game ' + (game ? 'aktif' : 'mati')); }
+  if (k === 'h') { hidden = !hidden; isl.style.translate = hidden ? '-50% -110%' : '-50% 0'; isl.style.transition = 'translate .45s var(--spring), clip-path .5s var(--spring)'; toast('Ctrl+Alt+H · Widget ' + (hidden ? 'disembunyikan' : 'ditampilkan lagi')); }
+}
+$$('.key').forEach((b) => b.addEventListener('click', () => act(b.dataset.k)));
+addEventListener('keydown', (e) => { if (!e.ctrlKey || !e.altKey) return; const k = e.key.toLowerCase(); if ('mngh'.includes(k) && k.length === 1) { e.preventDefault(); act(k); } });
+
+/* klik Download → aktivitas di kapsul */
+$$('.dl').forEach((a) => a.addEventListener('click', () => { const f = a.href.split('/').pop(); toast('Mengunduh ' + f); }));
+
+/* =====================================================================
+   VERSI & UKURAN dari rilis GitHub terbaru
+   ===================================================================== */
+fetch('https://api.github.com/repos/Najib97/Lega-Download/releases/latest').then((r) => r.ok ? r.json() : null).then((j) => {
+  if (!j) return; const v = (j.tag_name || '').replace(/^v/, '');
+  if (v) { $$('[data-ver]').forEach((e) => e.textContent = v); $$('[data-ver-v]').forEach((e) => e.textContent = 'v' + v); }
+  if (j.published_at) $$('[data-date]').forEach((e) => e.textContent = '· ' + new Date(j.published_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }));
+  (j.assets || []).forEach((a) => { const mb = a.size / 1048576; const s = mb >= 1 ? mb.toFixed(1).replace('.', ',') + ' MB' : Math.round(a.size / 1024) + ' KB'; $$(`[data-size="${a.name}"]`).forEach((e) => e.textContent = s); });
+}).catch(() => {});
 })();
 </script>
 </body>

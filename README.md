@@ -4,7 +4,7 @@
 
 # Lega
 
-**Bikin PC lega lagi. Widget pulau untuk Windows yang membersihkan RAM Chrome, menidurkan tab yang lama tidak dibuka, menyalakan Mode Game, dan memantau kesehatan PC.**
+**Bikin PC lega lagi. Widget kapsul di tepi layar Windows yang membersihkan RAM Chrome, menidurkan tab yang lama tidak dibuka, menyalakan Mode Game, dan memantau kesehatan PC.**
 
 <br/>
 
@@ -48,7 +48,7 @@
 
 1. Unduh **Lega-Setup.exe**, lalu jalankan.
 2. Kalau muncul **"Windows protected your PC"**, klik **More info → Run anyway**. Peringatan ini muncul karena aplikasi belum ditandatangani sertifikat berbayar, bukan karena berbahaya.
-3. Ikuti langkah installer (**Next → Install → Finish**). Lega langsung muncul sebagai pulau kecil di tepi atas layar, dan ikonnya ada di tray dekat jam.
+3. Ikuti langkah installer (**Next → Install → Finish**). Lega langsung muncul sebagai kapsul kecil di tepi atas layar, dan ikonnya ada di tray dekat jam.
 
 Lega memeriksa versi baru secara otomatis. Kalau ada, tombol **Perbarui** muncul di panel widget, lalu Lega memasang versi baru dan terbuka lagi dengan sendirinya.
 
@@ -60,7 +60,7 @@ Semua fitur **gratis**.
 
 | | |
 |---|---|
-| 🏝 **Widget pulau ala Dynamic Island** | Kapsul kecil di tepi **atas, bawah, kiri, atau kanan** layar. Arahkan kursor atau klik untuk membuka panel dengan animasi mulus. Bisa disematkan, digeser ke tepi lain, diatur **jaraknya dari tepi (0–48 px)** dan **ukurannya (230–480 px)**. |
+| **Widget ala Dynamic Island** | Kapsul kecil di tepi **atas, bawah, kiri, atau kanan** layar. Arahkan kursor atau klik untuk membuka panel dengan animasi mulus. Bisa disematkan, digeser ke tepi lain, diatur **jaraknya dari tepi (0–48 px)** dan **ukurannya (230–480 px)**. |
 | 🧹 **Bersihkan RAM Chrome** | Melepas memori yang jarang dipakai dari semua proses Chrome dalam satu klik. **Tab tidak ditutup.** Bisa juga untuk semua aplikasi, dan cache standby Windows (Mode Admin). |
 | 🤖 **Otomatis** | Bersihkan sendiri saat RAM melewati batas (misalnya 85%), dengan jeda minimal yang bisa diatur. |
 | 💤 **Tidurkan tab** | Dengan ekstensi **Lega Tabs**, lihat tab mana yang lama tidak dibuka lalu tidurkan, satu per satu atau sekaligus. Bisa tidur otomatis setelah N menit. RAM tab yang tidur **benar-benar dilepas** oleh Chrome. |
