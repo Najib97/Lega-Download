@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Lega — Bikin PC lega lagi</title>
-<meta name="description" content="Lega: widget kapsul di tepi layar Windows. Bersihkan RAM Chrome, tidurkan tab yang lama tidak dibuka, Mode Game, monitor sistem, pembersih disk, dan manajer startup. Gratis." />
+<meta name="description" content="Lega: widget kapsul di tepi layar Windows. Bersihkan RAM Chrome, redam CPU yang di-throttle, tidurkan tab yang lama tidak dibuka, Mode Game, monitor sistem, pembersih disk, dan manajer startup. Gratis." />
 <meta property="og:title" content="Lega — Bikin PC lega lagi" />
-<meta property="og:description" content="Widget kapsul di tepi layar Windows: RAM Chrome, tidurkan tab, Mode Game, dan kesehatan PC. Gratis untuk Windows 10/11." />
+<meta property="og:description" content="Widget kapsul di tepi layar Windows: RAM Chrome, CPU, tidurkan tab, Mode Game, dan kesehatan PC. Gratis untuk Windows 10/11." />
 <meta property="og:image" content="https://najib97.github.io/Lega-Download/images/dash-memory.png?v=1.0.1" />
 <meta name="theme-color" content="#0b1120" />
 <link rel="icon" href="images/icon.png" />
@@ -214,6 +214,10 @@ h1 .lega path { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .pb:disabled { color: #475569; background: #151d2d; cursor: not-allowed; }
 .pb.on { box-shadow: inset 0 0 0 1.5px #22c55e; color: #4ade80; background: rgba(34,197,94,.1); }
 .pb.left { justify-content: flex-start; padding-left: 12px; }
+.p-row.cpu { grid-template-columns: 1fr auto; } .p-row.cpu:has(#cpuRst[hidden]) { grid-template-columns: 1fr; } #cpuRst { padding: 0 14px; } #cpuRst[hidden] { display: none; }
+#cpuBtn svg { color: #22c55e; transition: color .3s; } #cpuBtn.warn svg { color: #f59e0b; } #cpuBtn.warn { box-shadow: inset 0 0 0 1.5px rgba(245,158,11,.55); }
+#cpuTxt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #cpuBtn b { color: #f59e0b; font-weight: 600; }
+.c-cpu.thr { color: #f59e0b; } .ic-amber { color: #f59e0b; }
 .media { display: flex; align-items: center; gap: 4px; margin-top: 10px; color: #cbd5e1; font-size: 13px; }
 .media .ib { width: 30px; height: 30px; } .media span { margin-left: 8px; color: #94a3b8; }
 .sw { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 13.5px; color: #e2e8f0; text-align: left; }
@@ -435,6 +439,8 @@ dialog button { width: 42px; height: 42px; border-radius: 50%; background: #1b23
   <symbol id="i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m6 5 9 7-9 7zM18 5v14"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4v16l13-8z"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-speed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 18a9 9 0 1 1 15 0"/><path d="m12 14 4-5"/><circle cx="12" cy="14" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
@@ -522,6 +528,10 @@ dialog button { width: 42px; height: 42px; border-radius: 50%; background: #1b23
             <button class="pb left" type="button" id="allBtn"><svg aria-hidden="true"><use href="#i-list"/></svg>Semua aplikasi</button>
             <button class="pb left" type="button" id="cacheBtn" disabled title="Butuh Mode Admin"><svg aria-hidden="true"><use href="#i-layers"/></svg>Cache standby</button>
           </div>
+          <div class="p-row cpu">
+            <button class="pb left" type="button" id="cpuBtn" title="Turunkan prioritas proses latar yang boros CPU. Tidak menutup aplikasi apa pun."><svg aria-hidden="true"><use href="#i-speed"/></svg><span id="cpuTxt">Bersihkan CPU · 18% di latar</span></button>
+            <button class="pb" type="button" id="cpuRst" hidden><svg aria-hidden="true"><use href="#i-sync"/></svg>Pulihkan 3</button>
+          </div>
           <div class="p-row three">
             <button class="pb" type="button" id="gameBtn" aria-pressed="false"><svg aria-hidden="true"><use href="#i-game"/></svg>Mode Game</button>
             <button class="pb" type="button" id="sleepBtn"><svg aria-hidden="true"><use href="#i-moon"/></svg>Tidurkan tab</button>
@@ -595,14 +605,16 @@ dialog button { width: 42px; height: 42px; border-radius: 50%; background: #1b23
           <div class="d"><div><p>Dengan ekstensi Lega Tabs: lihat tab yang lama tidak dibuka, tidurkan satu per satu, sekaligus, atau otomatis. RAM-nya benar-benar dilepas, tab tetap ada di bilah tab.</p></div></div></li>
         <li class="fi" data-img="2"><button type="button" aria-expanded="false"><span class="n">03</span><span class="t">Mode Game</span><svg aria-hidden="true"><use href="#i-chev"/></svg><span class="bar"></span></button>
           <div class="d"><div><p>Jeda aplikasi latar, bersihkan RAM, dan pindah ke power plan High Performance. Otomatis saat game layar penuh, pulih sendiri saat game ditutup. Proses penting Windows tidak pernah disentuh.</p></div></div></li>
-        <li class="fi" data-img="3"><button type="button" aria-expanded="false"><span class="n">04</span><span class="t">Monitor sistem &amp; saran upgrade RAM</span><svg aria-hidden="true"><use href="#i-chev"/></svg><span class="bar"></span></button>
+        <li class="fi" data-img="3"><button type="button" aria-expanded="false"><span class="n">04</span><span class="t">Bersihkan CPU &amp; deteksi throttle</span><svg aria-hidden="true"><use href="#i-chev"/></svg><span class="bar"></span></button>
+          <div class="d"><div><p>PC tiba-tiba lambat karena CPU di-throttle? Lega memberi tahu saat kecepatan CPU dibatasi, beserta dugaan penyebabnya: panas, baterai, atau power plan Penghemat daya. Satu klik meredam proses latar yang boros CPU tanpa menutupnya, dan bisa dipulihkan kapan saja.</p></div></div></li>
+        <li class="fi" data-img="3"><button type="button" aria-expanded="false"><span class="n">05</span><span class="t">Monitor sistem &amp; saran upgrade RAM</span><svg aria-hidden="true"><use href="#i-chev"/></svg><span class="bar"></span></button>
           <div class="d"><div><p>CPU, GPU, disk, jaringan, suhu, baterai, dan tanda saat mikrofon atau kamera dipakai. Riwayat 7 hari dan isi slot RAM menjawab satu pertanyaan: perlu tambah RAM atau tidak.</p></div></div></li>
-        <li class="fi" data-img="4"><button type="button" aria-expanded="false"><span class="n">05</span><span class="t">Pembersih disk &amp; startup</span><svg aria-hidden="true"><use href="#i-chev"/></svg><span class="bar"></span></button>
+        <li class="fi" data-img="4"><button type="button" aria-expanded="false"><span class="n">06</span><span class="t">Pembersih disk &amp; startup</span><svg aria-hidden="true"><use href="#i-chev"/></svg><span class="bar"></span></button>
           <div class="d"><div><p>File Temp lama, cache browser, laporan crash, Recycle Bin. Matikan aplikasi startup seperti di Task Manager, tanpa menghapus apa pun.</p></div></div></li>
-        <li class="fi" data-img="5"><button type="button" aria-expanded="false"><span class="n">06</span><span class="t">Dua bahasa, dua tema</span><svg aria-hidden="true"><use href="#i-chev"/></svg><span class="bar"></span></button>
+        <li class="fi" data-img="5"><button type="button" aria-expanded="false"><span class="n">07</span><span class="t">Dua bahasa, dua tema</span><svg aria-hidden="true"><use href="#i-chev"/></svg><span class="bar"></span></button>
           <div class="d"><div><p>Bahasa Indonesia dan English, tema gelap dan terang. Notifikasi Windows, update otomatis, dan sembunyi sendiri saat ada game atau video layar penuh.</p></div></div></li>
-        <li class="fi" data-img="6"><button type="button" aria-expanded="false"><span class="n">07</span><span class="t">Panel di ujung kursor</span><svg aria-hidden="true"><use href="#i-chev"/></svg><span class="bar"></span></button>
-          <div class="d"><div><p>Semua tombol penting ada di panel widget: bersihkan, Mode Game, tidurkan tab, timer fokus dengan hitung mundur di kapsul, dan kontrol media.</p></div></div></li>
+        <li class="fi" data-img="6"><button type="button" aria-expanded="false"><span class="n">08</span><span class="t">Panel di ujung kursor</span><svg aria-hidden="true"><use href="#i-chev"/></svg><span class="bar"></span></button>
+          <div class="d"><div><p>Semua tombol penting ada di panel widget: bersihkan RAM dan CPU, Mode Game, tidurkan tab, timer fokus dengan hitung mundur di kapsul, dan kontrol media.</p></div></div></li>
       </ol>
       <div class="viewer rv" style="--d:1">
         <button class="frame" type="button" id="frame" aria-label="Perbesar screenshot">
@@ -677,6 +689,7 @@ dialog button { width: 42px; height: 42px; border-radius: 50%; background: #1b23
       <details><summary>Apakah tab Chrome saya ditutup?<i></i></summary><p>Tidak. Lega hanya melepas memori yang jarang dipakai dari RAM. Tab yang dibuka lagi memuat ulang sebagian memorinya, jadi sesaat lebih lambat. Fitur "tidurkan tab" juga tidak menutup tab: tab tetap di bilah tab dan dimuat ulang saat diklik.</p></details>
       <details><summary>Kenapa RAM naik lagi setelah dibersihkan?<i></i></summary><p>Normal. Membersihkan RAM bersifat sementara karena aplikasi memuat ulang yang dibutuhkan. Penghematan paling besar dan permanen datang dari menidurkan tab yang tidak dipakai (ekstensi Lega Tabs) atau Memory Saver di Chrome. Keduanya ada di Lega.</p></details>
       <details><summary>Apakah Lega aman?<i></i></summary><p>Lega memakai API resmi Windows (EmptyWorkingSet dan NtSetSystemInformation). Proses penting Windows tidak pernah dijeda Mode Game, pembersih disk tidak mengikuti symlink atau junction, dan startup hanya dinonaktifkan, sama seperti Task Manager.</p></details>
+      <details><summary>Apa yang dilakukan "Bersihkan CPU"?<i></i></summary><p>CPU tidak bisa dikosongkan seperti RAM. Lega menurunkan prioritas proses latar yang boros CPU (Below normal) dan memindahkannya ke mode efisiensi Windows, jadi aplikasi yang sedang dipakai mendapat jatah CPU lebih dan CPU tidak cepat panas. Tidak ada aplikasi yang ditutup, jendela aktif dan proses penting Windows tidak disentuh, dan tombol Pulihkan mengembalikan semuanya.</p></details>
       <details><summary>Ada data yang dikirim ke internet?<i></i></summary><p>Tidak, selain pengecekan versi di GitHub. Ekstensi Lega Tabs hanya membaca judul, alamat, dan status tab, tidak pernah isi halaman, dan datanya hanya dikirim ke Lega di PC Anda.</p></details>
       <details><summary>Widget-nya menghalangi game atau video?<i></i></summary><p>Tidak. Lega bersembunyi sendiri saat ada game atau video layar penuh, dan bisa disembunyikan kapan saja dengan Ctrl+Alt+H.</p></details>
       <details><summary>Bisa untuk Edge atau Brave?<i></i></summary><p>Bisa. Aktifkan "Ikutkan Edge, Brave, Opera, Vivaldi" di pengaturan. Ekstensi Lega Tabs juga bisa dipasang di Edge dan Brave.</p></details>
@@ -746,7 +759,7 @@ let toastT; const toast = (txt) => { $('#toastTxt').textContent = txt; const t =
 const TOTAL = 31.68;
 const INIT = { other: 23.31, tab: 1.234, main: .281, ext: .220, gpu: .055, nTab: 18, procs: 33 };
 let S = { ...INIT };
-const live = { cpu: 43, gpu: 2, disk: 0, down: 671, up: 39 };
+const live = { cpu: 58, gpu: 2, disk: 0, down: 671, up: 39 };
 const hist = Array.from({ length: 40 }, (_, i) => 77 + Math.sin(i / 4) * 1.6 + Math.random());
 const gb = (v) => v >= 1 ? v.toFixed(2) + ' GB' : Math.round(v * 1024) + ' MB';
 const chromeSum = (s) => s.tab + s.main + s.ext + s.gpu;
@@ -802,7 +815,7 @@ const icon = (n, cls = '') => `<svg class="${cls}" aria-hidden="true"><use href=
 let lastPill = '';
 function renderPill() {
   const p = Math.round(pctOf(S)); let h;
-  if (flash) h = icon(flash.ic, 'ic-green') + `<span>${flash.txt}</span>`;
+  if (flash) h = icon(flash.ic, flash.cls) + `<span>${flash.txt}</span>`;
   else if (pomoEnd) { const r = Math.max(0, Math.round((pomoEnd - Date.now()) / 1000)); h = icon('timer', 'ic-green') + `<span style="font-variant-numeric:tabular-nums">${String(Math.floor(r / 60)).padStart(2, '0')}:${String(r % 60).padStart(2, '0')}</span><span class="u">fokus</span><span class="sep"></span><span class="ring"></span><span class="pct">${p}%</span>`; }
   else if (game) h = icon('game', 'ic-green') + `<span style="color:#4ade80">Mode Game</span><span class="sep"></span><span class="ring"></span><span class="pct">${p}%</span>`;
   else h = `<span class="ring"></span><span class="pct">${p}%</span><span class="u">RAM</span><span class="sep"></span>${icon('globe', 'ic-blue')}<span>Chrome ${chromeSum(S).toFixed(2)} GB</span>`;
@@ -812,7 +825,7 @@ function renderPill() {
   else body.innerHTML = h;
   const w = $('#pillBody').scrollWidth + 36; isl.style.setProperty('--pw', w + 'px');
 }
-function pillFlash(txt, ic = 'chk') { flash = { txt, ic }; renderPill(); clearTimeout(pillFlash.t); pillFlash.t = setTimeout(() => { flash = null; renderPill(); }, 2600); }
+function pillFlash(txt, ic = 'chk', cls = 'ic-green') { flash = { txt, ic, cls }; renderPill(); clearTimeout(pillFlash.t); pillFlash.t = setTimeout(() => { flash = null; renderPill(); }, 2600); }
 
 /* buka/tutup, sematkan */
 let pinned = true, closeT;
@@ -830,6 +843,28 @@ $('#allBtn').addEventListener('click', () => doClean('all'));
 $('#cacheBtn').addEventListener('click', () => doClean('cache'));
 $('#sleepBtn').addEventListener('click', () => { if (S.nTab <= 3) { reset(); render(); pillFlash('Tab dibangunkan lagi', 'globe'); return; } doClean('sleep'); });
 $('#adminBtn').addEventListener('click', (e) => { const b = $('#cacheBtn'); b.disabled = !b.disabled; e.currentTarget.textContent = b.disabled ? 'Mode Admin' : 'Admin aktif'; e.currentTarget.classList.toggle('on', !b.disabled); });
+/* CPU: proses latar boros -> throttle; Bersihkan CPU meredamnya */
+let cpuBg = 18, thr = false, thrN = 0;
+function renderCpu() {
+  const b = $('#cpuBtn'); b.classList.toggle('warn', thr);
+  $('#cpuTxt').innerHTML = thr ? 'Bersihkan CPU · <b>throttle!</b>' : cpuBg ? 'Bersihkan CPU · ' + cpuBg + '% di latar' : 'Bersihkan CPU';
+  $('#cpuRst').hidden = cpuBg > 0;
+}
+function thrTick() {
+  thrN = cpuBg && live.cpu >= 55 ? thrN + 1 : 0;
+  if (!thr && thrN >= 3) { thr = true; pillFlash('CPU di-throttle', 'speed', 'ic-amber'); renderCpu(); }
+  if (thr && !cpuBg) { thr = false; renderCpu(); }
+}
+function calmCpu() {
+  if (!cpuBg) { pillFlash('Tidak ada proses latar boros', 'chk'); return; }
+  const was = cpuBg; cpuBg = 0; thr = false; thrN = 0; live.cpu = Math.max(8, live.cpu - was);
+  $('[data-b="cpu"]').textContent = live.cpu + '%'; $('[data-b="cpu"]').classList.remove('thr');
+  pillFlash('CPU diredam · 3 proses', 'speed'); renderCpu();
+}
+function restoreCpu() { cpuBg = 18; pillFlash('3 proses dipulihkan', 'sync'); renderCpu(); }
+$('#cpuBtn').addEventListener('click', calmCpu);
+$('#cpuRst').addEventListener('click', restoreCpu);
+renderCpu();
 const setGame = (on) => { game = on; const b = $('#gameBtn'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); if (on) doClean('chrome'); renderPill(); };
 $('#gameBtn').addEventListener('click', () => setGame(!game));
 $('#pomoBtn').addEventListener('click', (e) => { pomoEnd = pomoEnd ? 0 : Date.now() + 25 * 60000; e.currentTarget.classList.toggle('on', !!pomoEnd); e.currentTarget.setAttribute('aria-pressed', !!pomoEnd); tickPomo(); renderPill(); });
@@ -859,9 +894,10 @@ function sparkPath() { const lo = 40, hi = 100; return hist.map((v, i) => (i ? '
 function liveTick() {
   if (document.hidden) return;
   const j = (v, a, lo, hi) => Math.max(lo, Math.min(hi, v + (Math.random() - .5) * a));
-  live.cpu = Math.round(j(live.cpu, 14, game ? 20 : 4, game ? 92 : 68)); live.gpu = Math.round(j(live.gpu, 6, game ? 55 : 0, game ? 99 : 18));
+  live.cpu = Math.round(j(live.cpu, 14, (game ? 20 : 4) + cpuBg, (game ? 92 : 50) + cpuBg)); live.gpu = Math.round(j(live.gpu, 6, game ? 55 : 0, game ? 99 : 18));
   live.disk = Math.round(j(live.disk, 4, 0, 12)); live.down = Math.round(j(live.down, 300, 20, 2400)); live.up = Math.round(j(live.up, 30, 4, 180));
-  $('[data-b="cpu"]').textContent = live.cpu + '%'; $('[data-b="gpu"]').textContent = live.gpu + '%'; $('[data-b="disk"]').textContent = live.disk + '%';
+  { const c = $('[data-b="cpu"]'); c.textContent = live.cpu + '%' + (thr ? ' ▼' : ''); c.classList.toggle('thr', thr); }
+  thrTick(); $('[data-b="gpu"]').textContent = live.gpu + '%'; $('[data-b="disk"]').textContent = live.disk + '%';
   $('[data-b="net"]').textContent = '↓' + live.down + 'K ↑' + live.up + 'K';
   if (!busy) { S.other = Math.min(INIT.other * 1.02, S.other + .004); render(); }
   hist.push(pctOf(S)); hist.shift(); $('#spark').setAttribute('d', sparkPath());
@@ -951,7 +987,7 @@ dockIO.observe(scr);
 /* =====================================================================
    02 · FITUR: daftar + screenshot berganti otomatis
    ===================================================================== */
-const items = $$('.fi'), imgs = $$('#frame img'), caps = ['Memori', 'Tab Chrome', 'Mode Game', 'Sistem', 'Disk', 'Tema terang · English', 'Panel widget'];
+const items = $$('.fi'), imgs = $$('#frame img'), caps = ['Memori', 'Tab Chrome', 'Mode Game', 'Sistem · CPU', 'Sistem', 'Disk', 'Tema terang · English', 'Panel widget'];
 let fIdx = 0, auto = !reduce, fT;
 function showF(i) {
   fIdx = i; items.forEach((li, k) => { const on = k === i; li.classList.toggle('on', on); li.classList.toggle('run', on && auto); li.querySelector('button').setAttribute('aria-expanded', on); });
